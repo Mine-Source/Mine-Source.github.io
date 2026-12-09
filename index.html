@@ -236,13 +236,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 body{
   background-color:var(--bg);
   background-image:
-    radial-gradient(ellipse at 12% 12%,rgba(245,248,252,.012),transparent 36%),
-    radial-gradient(ellipse at 88% 24%,rgba(190,199,210,.009),transparent 34%),
-    radial-gradient(ellipse at 52% 88%,rgba(225,231,238,.006),transparent 42%),
-    linear-gradient(rgba(205,214,225,.048) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(205,214,225,.048) 1px,transparent 1px);
-  background-size:auto,auto,auto,64px 64px,64px 64px;
-  background-position:center,center,center,center top,center top;
+    radial-gradient(ellipse at center,transparent 24%,rgba(0,0,0,.58) 100%),
+    radial-gradient(ellipse at 12% 12%,rgba(220,226,235,.018),transparent 36%),
+    radial-gradient(ellipse at 88% 24%,rgba(170,180,195,.014),transparent 34%),
+    radial-gradient(ellipse at 52% 88%,rgba(225,231,238,.010),transparent 42%),
+    linear-gradient(rgba(180,190,205,.060) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,190,205,.060) 1px,transparent 1px),
+    linear-gradient(rgba(180,190,205,.014) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,190,205,.014) 1px,transparent 1px),
+    radial-gradient(circle,rgba(195,205,220,.10) 1px,transparent 1.5px);
+  background-size:auto,auto,auto,auto,64px 64px,64px 64px,16px 16px,16px 16px,64px 64px;
+  background-position:center,center,center,center,center top,center top,center top,center top,center top;
   background-attachment:fixed;
 }
 .glow{background:radial-gradient(circle,rgba(250,252,255,.045),rgba(205,214,225,.020) 32%,rgba(130,141,155,.010) 55%,transparent 73%);filter:blur(8px)}
