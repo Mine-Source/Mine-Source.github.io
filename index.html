@@ -61,7 +61,7 @@ h1 .g{background:linear-gradient(100deg,var(--a),var(--b) 40%,var(--c) 70%,var(-
 @keyframes flow{to{background-position:250% 0}}
 .sub{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:560px}
 .type{font-family:var(--mono);color:var(--fg);margin-top:18px;font-size:14px;min-height:24px}
-.type::after{content:"▍";color:var(--a);animation:blink 1s steps(2) infinite;margin-left:2px}
+.type::after{content:"▍";color:#8bdcff;text-shadow:0 0 8px rgba(139,220,255,.75),0 0 18px rgba(139,220,255,.35);animation:blink 1s steps(2) infinite;margin-left:2px}
 @keyframes blink{50%{opacity:0}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -396,7 +396,7 @@ const SITE = {
   name: "Mine Source",
   github: "Mine-Source",
   bio: "Ecosistema independiente de plugins para Minecraft. Desarrollamos herramientas para Paper con prioridad en rendimiento, estabilidad, seguridad y una experiencia de administración sencilla.",
-  phrases: ["Plugins para Paper","Java 21 · Minecraft","Rendimiento y estabilidad","El ecosistema Mine Source"],
+  phrases: ["Plugins premium para Paper 1.21+","Java 21 · Minecraft","Rendimiento y estabilidad","El ecosistema Mine Source"],
   stack: ["Java 21","Paper","Adventure","MiniMessage","Vault","SQLite","Maven","GitHub Actions"],
   contact: { discord: "", email: "", github: true },
   profiles: { spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" }
