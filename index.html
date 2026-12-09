@@ -97,6 +97,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,52px);let
 .chip:hover{color:var(--fg)}
 .chip.on{color:#03130a;background:var(--a);border-color:var(--a);box-shadow:0 0 24px rgba(125,255,122,.35)}
 
+.catalog-search{position:relative;margin:-22px 0 24px;max-width:520px}.catalog-search input{width:100%;padding:14px 46px 14px 18px;border:1px solid var(--line);border-radius:13px;background:#0b0d12;color:var(--fg);font:14px var(--sans);outline:none;transition:border-color .2s}.catalog-search input:focus{border-color:var(--a)}.catalog-search span{position:absolute;right:16px;top:8px;font-size:24px;color:var(--mut);pointer-events:none}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .card{--x:50%;--y:50%;--h:150;position:relative;border-radius:var(--r);padding:1px;cursor:pointer;transition:transform .15s ease-out,opacity .4s;transform-style:preserve-3d;
@@ -268,6 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div>
       <div class="filters rv" id="filters"></div>
     </div>
+    <div class="catalog-search rv"><input id="pluginSearch" type="search" placeholder="Buscar plugins, funciones o comandos…" autocomplete="off" aria-label="Buscar plugins"><span>⌕</span></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -474,42 +476,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 const fmtDate=s=>new Date(s).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
 const repoOf=p=>{const m=/github\.com\/([^\/]+)\/([^\/#?]+)/.exec(p.github||'');return m?{o:m[1],r:m[2].replace(/\.git$/,'')}:null};
-const REL_TTL=10*60*1000;
 let REL_FILE=null;
-const relFile=()=>REL_FILE||(REL_FILE=fetch('releases.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
-function shapeRel(tag,date,body,url,assets){
+const relFile=()=>REL_FILE||(REL_FILE=fetch('./releases.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null));
+function shapeRel(tag,date,body,url,assets,prerelease=false){
   assets=(assets||[]).map(a=>({name:a.name,size:a.size,url:a.url,dl:a.dl||0}));
-  const main=assets.find(a=>/\.jar$/i.test(a.name))||assets.find(a=>/\.zip$/i.test(a.name))||null;
-  return {tag,date,body:body||'',url,main,dl:assets.reduce((s,a)=>s+a.dl,0)};
+  const main=assets.find(a=>/\\.jar$/i.test(a.name))||assets.find(a=>/\\.zip$/i.test(a.name))||null;
+  return {tag,date,body:body||'',url,main,dl:assets.reduce((s,a)=>s+a.dl,0),prerelease};
 }
-
-/* Lee la última release de cada plugin desde releases.json (lo genera GitHub Actions, sin límites de API).
-   Si ese archivo no existe todavía (o abres la página en local), consulta la API de GitHub como respaldo. */
+/* Los visitantes solo descargan releases.json desde Pages. No consultan la API de GitHub. */
 function loadRelease(p){
   if(p._relP) return p._relP;
   p._relP=(async()=>{
     const rp=repoOf(p); if(!rp) return null;
-    const f=await relFile();
-    if(f){
-      const e=Object.entries(f).find(([k])=>k.toLowerCase()===rp.r.toLowerCase());
-      return e?shapeRel(e[1].tag,e[1].date,e[1].body,e[1].url,e[1].assets):null;
-    }
-    const key='rel:'+rp.o+'/'+rp.r; let cached=null;
-    try{cached=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
-    if(cached&&Date.now()-cached.t<REL_TTL) return cached.d;
-    try{
-      const res=await fetch(`https://api.github.com/repos/${rp.o}/${rp.r}/releases/latest`,{headers:{Accept:'application/vnd.github+json'}});
-      let d=null;
-      if(res.status!==404){
-        if(!res.ok) throw new Error(res.status);
-        const j=await res.json();
-        const assets=(j.assets||[]).map(a=>({name:a.name,size:a.size,url:a.browser_download_url,dl:a.download_count||0}));
-        const main=assets.find(a=>/\.jar$/i.test(a.name))||assets.find(a=>/\.zip$/i.test(a.name))||null;
-        d={tag:j.tag_name,date:j.published_at,body:j.body||'',url:j.html_url,main,dl:assets.reduce((s,a)=>s+a.dl,0)};
-      }
-      try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch(e){}
-      return d;
-    }catch(e){ return cached?cached.d:null }
+    const f=await relFile(); if(!f) return null;
+    const e=Object.entries(f).find(([k])=>k.toLowerCase()===rp.r.toLowerCase());
+    if(!e) return null;
+    const v=e[1]; return shapeRel(v.tag,v.date,v.body,v.url,v.assets,!!v.prerelease);
   })();
   return p._relP;
 }
@@ -521,14 +503,14 @@ async function fillRelease(p){
   const box=$('#rel'), dl=$('#dl'); if(!box) return;
   const r=await loadRelease(p);
   if($('#rel')!==box) return;
-  if(!r){box.className='rel load';box.textContent='Aún no hay releases publicadas en GitHub.';return}
+  if(!r){box.className='rel load';box.textContent='No hay una release publicada todavía. Consulta el repositorio para ver el estado del proyecto.';dl.href=p.release||p.github+'/releases';dl.textContent='Ver releases en GitHub ↗';return}
   box.className='rel';
   const info=[fmtDate(r.date)];
   if(r.main) info.push(esc(r.main.name),fmtSize(r.main.size));
   if(r.dl) info.push(r.dl+' descargas');
-  box.innerHTML=`<div class="top"><span class="tag">${esc(r.tag)}</span><span class="d">${info.join(' · ')}</span></div>`+(r.body.trim()?`<pre>${esc(r.body.trim().slice(0,900))}</pre>`:'');
+  box.innerHTML=`<div class="top"><span class="tag">${esc(r.tag)}</span>${r.prerelease?'<span class="d">PRE-RELEASE</span>':''}<span class="d">${info.join(' · ')}</span></div>`+(r.body.trim()?`<pre>${esc(r.body.trim().slice(0,1400))}</pre>`:'')+`<div style="margin-top:12px"><a class="plat" target="_blank" rel="noopener" href="${r.url}">Ver release completa en GitHub ↗</a></div>`;
   dl.href=r.main?r.main.url:(r.url||dl.href);
-  dl.removeAttribute('target');
+  dl.setAttribute('target','_blank'); dl.setAttribute('rel','noopener');
   dl.innerHTML='Descargar '+esc(r.tag)+(r.main?' (.'+esc(r.main.name.split('.').pop())+')':'');
 }
 
@@ -572,16 +554,28 @@ renderCards();
 /* versión más reciente de cada plugin, directo desde GitHub */
 PLUGINS.forEach(p=>loadRelease(p).then(r=>applyRelease(p,r)));
 
-/* filtros */
+/* filtros y búsqueda real del catálogo */
 const filters = $('#filters');
 filters.innerHTML = ['Todos',...cats].map((c,i)=>`<button class="chip ${i?'':'on'}" data-f="${c}">${c}</button>`).join('');
+let activeCategory='Todos';
+function filterCatalog(){
+  const q=($('#pluginSearch')?.value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
+  let visible=0;
+  $$('.card',grid).forEach(c=>{
+    const p=PLUGINS.find(x=>x.id===c.dataset.id);
+    const hay=[p?.name,p?.cat,p?.tagline,p?.desc,...(p?.features||[]),...(p?.commands||[]),...(p?.tech||[])].join(' ').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+    const ok=(activeCategory==='Todos'||c.dataset.cat===activeCategory)&&(!q||hay.includes(q));
+    c.classList.toggle('hide',!ok); if(ok)visible++;
+  });
+  const empty=$('#empty'); if(empty){empty.style.display=visible?'none':'block';empty.textContent=q?'No hay plugins que coincidan con tu búsqueda.':'No hay plugins en esta categoría.';}
+}
 filters.addEventListener('click',e=>{
   const b=e.target.closest('.chip'); if(!b) return;
+  activeCategory=b.dataset.f;
   $$('.chip',filters).forEach(x=>x.classList.toggle('on',x===b));
-  let n=0;
-  $$('.card',grid).forEach(c=>{const ok=b.dataset.f==='Todos'||c.dataset.cat===b.dataset.f; c.classList.toggle('hide',!ok); if(ok)n++;});
-  $('#empty').style.display = n?'none':'block';
+  filterCatalog();
 });
+$('#pluginSearch')?.addEventListener('input',filterCatalog);
 
 /* ── modal ── */
 const ov=$('#ov'), modal=$('#modal');
