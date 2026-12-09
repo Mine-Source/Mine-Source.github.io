@@ -300,7 +300,7 @@ h1 .g{background:linear-gradient(100deg,#aeb5bf 0%,#737d8b 25%,#424a56 52%,#929b
   .kbtn kbd{display:none}
   section{padding:80px 0}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* El movimiento reducido se controla en JS para mantener accesibilidad en dispositivos táctiles. */
 
 /* Arcoíris Mine Source: mismos reflejos y degradados del diseño original,
    adaptados a la paleta cromática del voxel y sin el verde lima. */
@@ -577,6 +577,27 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
   filter:saturate(1.12) brightness(1.08);
 }
 
+
+/* Rendimiento: reduce filtros y capas costosas en pantallas pequeñas. */
+.grain{opacity:.035}
+.glow{will-change:transform;contain:strict}
+#voxel{contain:layout paint}
+.card,.bx,.term,.nav{backface-visibility:hidden}
+@media(max-width:700px){
+  .grain{display:none}
+  nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .term{backdrop-filter:none}
+  .cover em{backdrop-filter:none}
+  .card{transform:none!important;transition:opacity .25s}
+  .card .in::before{display:none}
+  .card:hover .cover b{transform:none}
+  .cbox::before{animation-duration:18s}
+  .ov{backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce) and (pointer:coarse){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -779,7 +800,7 @@ const PLUGINS = [
 /* ═══════════════════════════════════════════ */
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches && matchMedia('(pointer: coarse)').matches;
 let io; // observador de scroll: declarado aquí porque renderCards() lo usa antes de definirse más abajo
 const statusColor = s => s==="Disponible" ? "#65e6a1" : s==="En desarrollo" ? "#f2c66d" : "#8ab8ff";
 const GH = `https://github.com/${SITE.github}`;
@@ -1034,10 +1055,17 @@ new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEac
   .observe($('#plugins')) ;
 ['plugins','sobre-mi','contacto'].forEach(id=>new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id)) }),{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id)));
 
-/* ── glow del cursor ── */
-const glow=$('#glow'); let gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy;
-addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
-(function g(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;glow.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(g)})();
+/* ── glow del cursor: solo equipos con puntero preciso ── */
+const glow=$('#glow');
+if(matchMedia('(pointer:fine)').matches && !reduce){
+  let gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy, active=true;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+  document.addEventListener('visibilitychange',()=>active=!document.hidden);
+  (function g(){
+    if(active){gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;}
+    requestAnimationFrame(g);
+  })();
+}else{glow.style.display='none';}
 
 /* ── typing ── */
 (function typing(){
@@ -1072,50 +1100,57 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
   })();
 })();
 
-/* ── campo de vóxeles isométrico ── */
+/* ── campo de vóxeles isométrico optimizado ── */
 (function voxel(){
-  const cv=$('#voxel'), ctx=cv.getContext('2d'); let W,H,dpr,mx=-999,my=-999,vis=true;
-  const N=24;
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-  size(); addEventListener('resize',size);
-  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  const cv=$('#voxel'), ctx=cv.getContext('2d',{alpha:true,desynchronized:true});
+  if(!ctx) return;
+  const coarse=matchMedia('(pointer:coarse)').matches;
+  const N=coarse?11:17;
+  const frameMs=coarse?1000/24:1000/30;
+  let W=0,H=0,dpr=1,mx=-999,my=-999,vis=true,last=0,raf=0;
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,coarse?1:1.5);
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size();
+  let resizeTimer;
+  addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(size,120)},{passive:true});
+  if(!coarse) addEventListener('pointermove',e=>{
+    const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  },{passive:true});
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
   function draw(t){
     ctx.clearRect(0,0,W,H);
     const tw=W<700?46:64, th=tw/2, ox=W*(W<900?.5:.64), oy=H*.16;
-    for(let i=0;i<N;i++){
-      for(let j=0;j<N;j++){
-        const sx=ox+(i-j)*tw/2, sy=oy+(i+j)*th/2;
-        const d=Math.hypot(sx-mx,sy-my), bump=Math.max(0,1-d/230); 
-        const h=26+(Math.sin(i*.42+t*.0012)+Math.cos(j*.5-t*.001)+Math.sin((i+j)*.28+t*.0009))*11+bump*bump*70;
-        const hue=(205+i*7+j*4)%360;
-        const centerDist=Math.hypot((sx-W*.5)*.9,sy-H*.5);
-        const centerShade=1-Math.min(1,centerDist/(Math.max(W,H)*.68));
-        const l=(34+h*.22)*(1-centerShade*.28);
-        const sat=48+bump*18;
-        const w=tw/2*.94, q=th/2*.94, y=sy-h;
-        const shade=.12+centerShade*.28;
-        ctx.save();
-        ctx.shadowColor=`rgba(0,0,0,${.32+centerShade*.42})`;
-        ctx.shadowBlur=18+centerShade*26+bump*12;
-        ctx.shadowOffsetX=0;
-        ctx.shadowOffsetY=8+centerShade*11+bump*5;
-        ctx.fillStyle=`rgba(0,0,0,${shade})`;
-        ctx.beginPath();
-        ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx+w,sy);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.lineTo(sx-w,y);
-        ctx.closePath();ctx.fill();
-        ctx.restore();
-        ctx.fillStyle=`hsl(${hue} ${sat}% ${l+22}%)`;
-        ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx-w,y);ctx.fill();
-        ctx.fillStyle=`hsl(${hue} ${sat}% ${l*.66}%)`;
-        ctx.beginPath();ctx.moveTo(sx-w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.fill();
-        ctx.fillStyle=`hsl(${hue} ${sat}% ${l*.46}%)`;
-        ctx.beginPath();ctx.moveTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx+w,sy);ctx.fill();
-      }
+    for(let i=0;i<N;i++) for(let j=0;j<N;j++){
+      const sx=ox+(i-j)*tw/2, sy=oy+(i+j)*th/2;
+      const d=Math.hypot(sx-mx,sy-my), bump=coarse?0:Math.max(0,1-d/230);
+      const h=26+(Math.sin(i*.42+t*.0012)+Math.cos(j*.5-t*.001)+Math.sin((i+j)*.28+t*.0009))*11+bump*bump*55;
+      const hue=(205+i*7+j*4)%360;
+      const centerDist=Math.hypot((sx-W*.5)*.9,sy-H*.5);
+      const centerShade=1-Math.min(1,centerDist/(Math.max(W,H)*.68));
+      const l=(34+h*.22)*(1-centerShade*.28), sat=48+bump*18;
+      const w=tw/2*.94,q=th/2*.94,y=sy-h;
+      /* Caras simples: evita cientos de sombras difuminadas por fotograma. */
+      ctx.fillStyle='rgba(0,0,0,.22)';
+      ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx+w,sy);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.lineTo(sx-w,y);ctx.closePath();ctx.fill();
+      ctx.fillStyle=`hsl(${hue} ${sat}% ${l+22}%)`;
+      ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx-w,y);ctx.fill();
+      ctx.fillStyle=`hsl(${hue} ${sat}% ${l*.66}%)`;
+      ctx.beginPath();ctx.moveTo(sx-w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.fill();
+      ctx.fillStyle=`hsl(${hue} ${sat}% ${l*.46}%)`;
+      ctx.beginPath();ctx.moveTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx+w,sy);ctx.fill();
     }
   }
   if(reduce){draw(0);return}
-  (function loop(t){ if(vis&&!document.hidden) draw(t); requestAnimationFrame(loop) })(0);
+  function loop(t){
+    if(document.hidden){raf=requestAnimationFrame(loop);return}
+    if(vis && t-last>=frameMs){last=t;draw(t)}
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
 })();
 </script>
 </body>
