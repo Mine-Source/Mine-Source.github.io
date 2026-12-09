@@ -727,7 +727,13 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
   let pi=0,ci=0,del=false;
   (function tick(){
     const ph=SITE.phrases[pi]; el.textContent=ph.slice(0,ci);
-    if(!del&&ci===ph.length){del=true;return setTimeout(ti/* ── consola de servidor ── */
+    if(!del&&ci===ph.length){del=true;return setTimeout(tick,1700)}
+    if(del&&ci===0){del=false;pi=(pi+1)%SITE.phrases.length}
+    ci+=del?-1:1; setTimeout(tick,del?22:48);
+  })();
+})();
+
+/* ── consola de servidor ── */
 (function term(){
   const pre=$('#term'); const lines=[];
   lines.push(`<span class="t">[00:00:01]</span> <span class="i">[Server/INFO]</span>: Starting minecraft server version 1.21`);
@@ -747,6 +753,7 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
     if(n<lines.length) setTimeout(add,520); else setTimeout(()=>{n=0;add()},5000);
   })();
 })();
+
 /* ── campo de vóxeles isométrico ── */
 (function voxel(){
   const cv=$('#voxel'), ctx=cv.getContext('2d'); let W,H,dpr,mx=-999,my=-999,vis=true;
