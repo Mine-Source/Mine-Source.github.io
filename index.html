@@ -282,6 +282,64 @@ h1 .g{background:linear-gradient(100deg,#fff 0%,#dce1e7 35%,#929ba7 62%,#fff 82%
   section{padding:80px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Arcoíris Mine Source: mismos reflejos y degradados del diseño original,
+   adaptados a la paleta cromática del voxel y sin el verde lima. */
+:root{
+  --rainbow:linear-gradient(105deg,#8bdcff 0%,#a99bff 24%,#e5a0e8 48%,#ffb4a1 68%,#ffe0a3 84%,#8bdcff 100%);
+}
+.glow{
+  background:radial-gradient(circle,
+    rgba(139,220,255,.13) 0%,
+    rgba(169,155,255,.10) 24%,
+    rgba(229,160,232,.075) 42%,
+    rgba(255,180,161,.045) 57%,
+    transparent 73%);
+  filter:blur(10px);
+}
+h1 .g{
+  background:var(--rainbow);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:flow 9s linear infinite;
+  text-shadow:0 0 26px rgba(169,155,255,.09);
+}
+.pill{
+  border-color:rgba(139,220,255,.30);
+  background:linear-gradient(110deg,rgba(139,220,255,.09),rgba(169,155,255,.055),rgba(229,160,232,.035));
+  box-shadow:0 0 18px rgba(139,220,255,.06),0 0 30px rgba(169,155,255,.035);
+}
+.pill b{
+  background:var(--rainbow);background-size:220% 100%;
+  box-shadow:0 0 10px rgba(139,220,255,.8),0 0 22px rgba(229,160,232,.32);
+}
+.btn.p{
+  background:var(--rainbow);background-size:220% 100%;
+  color:#101116;
+  box-shadow:0 10px 40px rgba(139,220,255,.20),0 0 28px rgba(169,155,255,.13);
+}
+.btn.p:hover{
+  box-shadow:0 16px 50px rgba(139,220,255,.27),0 0 36px rgba(229,160,232,.20);
+}
+.marq span::after{
+  background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 12px rgba(169,155,255,.35);
+}
+.cbox{
+  background:
+    radial-gradient(800px 340px at 15% 0%,rgba(139,220,255,.075),transparent 70%),
+    radial-gradient(700px 320px at 85% 10%,rgba(169,155,255,.075),transparent 70%),
+    radial-gradient(500px 240px at 50% 100%,rgba(229,160,232,.045),transparent 75%),
+    linear-gradient(180deg,#111418,#08090b);
+}
+.cbox::before{
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(139,220,255,.20) 70%,rgba(169,155,255,.22) 78%,rgba(229,160,232,.18) 85%,rgba(255,180,161,.14) 91%,transparent);
+}
+.num{
+  background:var(--rainbow);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
 </style>
 </head>
 <body>
