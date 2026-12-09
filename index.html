@@ -27,6 +27,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#222833;border-radius:10px}
 
 /* grain + cursor glow */
+.grid-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(205,214,225,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(205,214,225,.045) 1px,transparent 1px);
+  background-size:56px 56px;background-position:center top;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 82%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 82%,transparent 100%)}
 .grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;
@@ -281,6 +286,7 @@ h1 .g{background:linear-gradient(100deg,#fff 0%,#dce1e7 35%,#929ba7 62%,#fff 82%
 </head>
 <body>
 <div class="grain"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
 <div class="glow" id="glow"></div>
 
 <nav>
