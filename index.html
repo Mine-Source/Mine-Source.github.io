@@ -78,7 +78,7 @@ h1 .g{background:linear-gradient(100deg,var(--a),var(--b) 40%,var(--c) 70%,var(-
 .term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
 .term .bar span{margin-left:auto;margin-right:auto}
 .term pre{font-family:var(--mono);font-size:12px;line-height:1.75;padding:16px 18px;height:290px;overflow:hidden;white-space:pre-wrap;color:#b6bfce}
-.term .t{color:#5c6578}.term .i{color:var(--b)}.term .ok{color:var(--a)}.term .w{color:#b8b8b8}
+.term .t{color:#687386}.term .i{color:#65c9ff;font-weight:700}.term .tag-plugin{color:hsl(var(--tag-h),90%,76%);font-weight:700;text-shadow:0 0 12px hsla(var(--tag-h),90%,65%,.22)}.term .ok{color:#8ee6ad}.term .w{color:#f2c66d}
 
 /* marquee */
 .marq{border-block:1px solid var(--line);background:linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg));overflow:hidden;padding:20px 0;position:relative;z-index:2}
@@ -727,21 +727,16 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
   let pi=0,ci=0,del=false;
   (function tick(){
     const ph=SITE.phrases[pi]; el.textContent=ph.slice(0,ci);
-    if(!del&&ci===ph.length){del=true;return setTimeout(tick,1700)}
-    if(del&&ci===0){del=false;pi=(pi+1)%SITE.phrases.length}
-    ci+=del?-1:1; setTimeout(tick,del?22:48);
-  })();
-})();
-
-/* ── consola de servidor ── */
+    if(!del&&ci===ph.length){del=true;return setTimeout(ti/* ── consola de servidor ── */
 (function term(){
   const pre=$('#term'); const lines=[];
   lines.push(`<span class="t">[00:00:01]</span> <span class="i">[Server/INFO]</span>: Starting minecraft server version 1.21`);
   lines.push(`<span class="t">[00:00:02]</span> <span class="i">[Server/INFO]</span>: Loading ${PLUGINS.length} plugins`);
   PLUGINS.forEach((p,i)=>{
     const t='[00:00:0'+(3+i)+']';
-    lines.push(`<span class="t">${t}</span> <span class="i">[Server/INFO]</span>: [${p.name}] Enabling ${p.name} v${p.version.replace(/^v/,'')}`);
-    lines.push(`<span class="t">${t}</span> <span class="${p.status==='Disponible'?'ok':'w'}">[${p.name}]</span> ${p.status==='Disponible'?'Listo ✔':'Modo desarrollo ⚠'}`);
+    const tag=`<span class="tag-plugin" style="--tag-h:${p.hue}">[${p.name}]</span>`;
+    lines.push(`<span class="t">${t}</span> <span class="i">[Server/INFO]</span>: ${tag} Enabling ${p.name} v${p.version.replace(/^v/,'')}`);
+    lines.push(`<span class="t">${t}</span> ${tag} <span class="${p.status==='Disponible'?'ok':'w'}">${p.status==='Disponible'?'Listo ✔':'Modo desarrollo ⚠'}</span>`);
   });
   lines.push(`<span class="t">[00:00:09]</span> <span class="i">[Server/INFO]</span>: <span class="ok">Done (0.42s)!</span> Para ayuda, escribe "help"`);
   if(reduce){pre.innerHTML=lines.join('\n');return}
@@ -752,7 +747,6 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
     if(n<lines.length) setTimeout(add,520); else setTimeout(()=>{n=0;add()},5000);
   })();
 })();
-
 /* ── campo de vóxeles isométrico ── */
 (function voxel(){
   const cv=$('#voxel'), ctx=cv.getContext('2d'); let W,H,dpr,mx=-999,my=-999,vis=true;
