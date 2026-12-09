@@ -206,43 +206,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 
-/* Identidad visual Mine Source: azul tecnológico sobre base grafito.
-   Los colores de estados, categorías, plataformas y cada plugin se mantienen independientes. */
+/* Identidad Mine Source: negro etéreo con acentos cromáticos.
+   Estados, etiquetas, categorías y colores propios de plugins/plataformas se conservan. */
 :root{
-  --bg:#070b13;
-  --bg2:#0c1220;
-  --a:#55d6ff;
-  --b:#4f8dff;
-  --c:#8b7cff;
+  --bg:#06070a;
+  --bg2:#0b0d12;
+  --a:#9b7bff;
+  --b:#42d9c8;
+  --c:#5d9dff;
 }
 body{
   background:
-    radial-gradient(ellipse at 14% 8%,rgba(79,141,255,.075),transparent 34%),
-    radial-gradient(ellipse at 88% 28%,rgba(85,214,255,.045),transparent 30%),
+    radial-gradient(ellipse at 12% 12%,rgba(117,78,255,.075),transparent 34%),
+    radial-gradient(ellipse at 88% 24%,rgba(45,210,195,.045),transparent 31%),
+    radial-gradient(ellipse at 52% 88%,rgba(68,110,255,.035),transparent 38%),
     var(--bg);
 }
-.glow{background:radial-gradient(circle,rgba(85,214,255,.13),rgba(79,141,255,.065) 40%,transparent 70%)}
-.logo img{box-shadow:0 0 18px rgba(85,214,255,.16)}
-.logo:hover img{border-color:rgba(85,214,255,.58)}
-.pill{color:#8be4ff;border-color:rgba(85,214,255,.28);background:rgba(85,214,255,.065)}
-.pill b{background:#55d6ff;box-shadow:0 0 12px #55d6ff}
-.btn.p{background:linear-gradient(120deg,#55d6ff,#4f8dff);color:#06101b;box-shadow:0 10px 40px rgba(79,141,255,.24)}
-.btn.p:hover{box-shadow:0 16px 50px rgba(85,214,255,.30)}
-.chip.on{color:#06101b;background:#55d6ff;border-color:#55d6ff;box-shadow:0 0 24px rgba(85,214,255,.25)}
-.eyebrow{color:#69dfff}
-.type::after{color:#55d6ff}
-.marq span::after{color:#55d6ff}
-.add:hover{border-color:#55d6ff;background:rgba(85,214,255,.045)}
-.add b{color:#55d6ff}
-.ico{background:rgba(85,214,255,.075);border-color:rgba(85,214,255,.2);color:#69dfff}
-.cbox{background:radial-gradient(800px 340px at 50% 0%,rgba(79,141,255,.14),transparent 70%),linear-gradient(180deg,#0c1320,#080d16)}
-.cbox::before{background:conic-gradient(from 0deg,transparent 0 70%,rgba(85,214,255,.20) 85%,transparent)}
-.cbox::after{background:linear-gradient(180deg,#0c1320,#080d16)}
-.num{background:linear-gradient(120deg,#55d6ff,#4f8dff 58%,#8b7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.toast{background:#55d6ff;color:#06101b}
-::selection{background:#55d6ff;color:#06101b}
-
-
+.glow{background:radial-gradient(circle,rgba(155,123,255,.13),rgba(66,217,200,.065) 38%,rgba(93,157,255,.035) 55%,transparent 72%)}
+.logo img{box-shadow:0 0 18px rgba(155,123,255,.16)}
+.logo:hover img{border-color:rgba(155,123,255,.58)}
+.pill{color:#c1b0ff;border-color:rgba(155,123,255,.30);background:rgba(155,123,255,.065)}
+.pill b{background:#42d9c8;box-shadow:0 0 12px #42d9c8}
+h1 .g{background:linear-gradient(100deg,#a58aff,#42d9c8 42%,#679cff 72%,#c18bff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.p{background:linear-gradient(120deg,#9b7bff,#55b8ed 58%,#42d9c8);color:#080a11;box-shadow:0 10px 40px rgba(117,93,255,.22)}
+.btn.p:hover{box-shadow:0 16px 50px rgba(66,217,200,.22)}
+.chip.on{color:#090b12;background:linear-gradient(110deg,#a58aff,#62d8d0);border-color:transparent;box-shadow:0 0 24px rgba(155,123,255,.22)}
+.eyebrow{color:#9f8aff}
+.type::after{color:#42d9c8}
+.marq span::after{color:#42d9c8}
+.add:hover{border-color:#42d9c8;background:rgba(66,217,200,.035)}
+.add b{color:#9b7bff}
+.ico{background:rgba(155,123,255,.075);border-color:rgba(155,123,255,.20);color:#a994ff}
+.bx:hover{border-color:rgba(155,123,255,.24)}
+.cbox{background:radial-gradient(800px 340px at 50% 0%,rgba(117,78,255,.13),transparent 70%),linear-gradient(180deg,#0c0f17,#080a0e)}
+.cbox::before{background:conic-gradient(from 0deg,transparent 0 70%,rgba(66,217,200,.16) 80%,rgba(155,123,255,.12) 88%,transparent)}
+.cbox::after{background:linear-gradient(180deg,#0c0f17,#080a0e)}
+.num{background:linear-gradient(120deg,#a58aff,#42d9c8 58%,#679cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.toast{background:linear-gradient(110deg,#a58aff,#62d8d0);color:#080a11}
+::selection{background:rgba(155,123,255,.75);color:#080a11}
 /* reveal */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
