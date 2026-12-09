@@ -532,17 +532,25 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
 #plugins .cover .cover-name{
   position:absolute;
   z-index:2;
-  left:18px;
-  right:18px;
+  left:50%;
   top:50%;
-  transform:translateY(-50%);
-  color:#e0e5ec;
-  font:700 clamp(15px,1.7vw,21px)/1.18 var(--display);
+  width:calc(100% - 52px);
+  transform:translate(-50%,-50%) scale(1);
+  color:#f1f4f8;
+  text-align:center;
+  font:800 clamp(19px,2vw,25px)/1.12 var(--display);
   letter-spacing:-.045em;
-  text-shadow:0 2px 12px rgba(0,0,0,.8),0 0 22px rgba(210,220,235,.12);
+  text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 12px rgba(225,235,248,.32),0 0 25px rgba(210,225,245,.16);
   overflow-wrap:anywhere;
+  transition:transform .38s ease,text-shadow .38s ease,color .38s ease;
 }
-#plugins .cover .cover-name.long{font-size:clamp(12px,1.35vw,16px);letter-spacing:-.035em}
+#plugins .cover .cover-name.long{font-size:clamp(16px,1.65vw,20px);letter-spacing:-.035em}
+.card:hover .cover .cover-name{
+  color:#fff;
+  transform:translate(-50%,-50%) scale(1.2);
+  text-shadow:0 0 8px rgba(255,255,255,.75),0 0 20px rgba(225,235,248,.62),0 0 38px rgba(210,225,245,.38);
+}
+.card:hover .cover .cover-name.long{transform:translate(-50%,-50%) scale(1.12)}
 #plugins .cover em{z-index:3}
 @media(max-width:560px){
   #plugins .plugin-banner{min-height:150px;padding:24px 20px}
