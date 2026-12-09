@@ -551,6 +551,18 @@ function renderCards(){
 }
 renderCards();
 
+/* Delegación de eventos: garantiza que cualquier zona de la tarjeta abra su ficha. */
+grid.addEventListener('click',e=>{
+  const card=e.target.closest('.card[data-id]');
+  if(card && grid.contains(card)) openPlugin(card.dataset.id);
+});
+grid.addEventListener('keydown',e=>{
+  const card=e.target.closest('.card[data-id]');
+  if(card && grid.contains(card) && (e.key==='Enter'||e.key===' ')){
+    e.preventDefault(); openPlugin(card.dataset.id);
+  }
+});
+
 /* versión más reciente de cada plugin, directo desde GitHub */
 PLUGINS.forEach(p=>loadRelease(p).then(r=>applyRelease(p,r)));
 
