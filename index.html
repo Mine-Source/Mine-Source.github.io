@@ -396,6 +396,52 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
   box-shadow:0 16px 46px rgba(215,222,232,.30),0 0 32px rgba(200,210,224,.18);
 }
 
+
+/* ── detalles técnicos visibles en las tarjetas ── */
+#plugins .cover{
+  isolation:isolate;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 58%),
+    repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.045) 17px 18px),
+    repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.045) 17px 18px),
+    #0a0c11 !important;
+}
+#plugins .cover::before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  z-index:1;
+  pointer-events:none;
+  border:1px solid rgba(225,232,240,.2);
+  background:
+    linear-gradient(#dce3eb,#dce3eb) left top/18px 1px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) left top/1px 18px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) right top/18px 1px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) right top/1px 18px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) left bottom/18px 1px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) left bottom/1px 18px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) right bottom/18px 1px no-repeat,
+    linear-gradient(#dce3eb,#dce3eb) right bottom/1px 18px no-repeat;
+}
+#plugins .cover::after{
+  content:"PAPER 1.21.11  /  JAVA 21";
+  position:absolute;
+  left:20px;
+  bottom:16px;
+  z-index:2;
+  color:rgba(235,240,246,.82);
+  font:500 9px/1.4 var(--mono);
+  letter-spacing:.12em;
+  text-shadow:0 1px 8px #000;
+  pointer-events:none;
+}
+#plugins .cover b{
+  z-index:2;
+  color:rgba(235,240,246,.88) !important;
+  filter:drop-shadow(0 5px 18px rgba(255,255,255,.18)) !important;
+}
+#plugins .cover em{z-index:3}
+
 </style>
 </head>
 <body>
