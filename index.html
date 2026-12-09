@@ -557,6 +557,39 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
   .plugin-banner-mark{width:66px;border-radius:16px}
   .plugin-banner p{max-width:230px}
 }
+
+/* Matiz cromático sutil: negro profundo con reflejos azul pizarra. */
+body{
+  background-color:#06080d;
+}
+.glow{
+  background:radial-gradient(circle,
+    rgba(105,132,177,.075) 0%,
+    rgba(78,103,148,.038) 38%,
+    rgba(55,75,112,.018) 56%,
+    transparent 73%);
+  filter:blur(12px);
+}
+nav{
+  background:rgba(8,12,20,.72);
+  border-color:rgba(135,158,195,.13);
+}
+.card{
+  background:radial-gradient(420px circle at var(--x) var(--y),hsla(var(--h),85%,68%,.58),transparent 45%),linear-gradient(135deg,rgba(90,117,160,.075),rgba(255,255,255,.012) 58%),var(--line);
+}
+.card .in{
+  background:linear-gradient(155deg,#0d111a 0%,#090c13 58%,#080a10 100%);
+}
+#plugins .plugin-banner{
+  border-color:rgba(135,158,195,.24);
+  box-shadow:inset 0 1px 0 rgba(190,207,235,.035),0 18px 55px rgba(0,0,0,.18),0 0 36px rgba(70,96,145,.045);
+}
+.plugin-banner-mark{
+  border-color:rgba(145,169,207,.28);
+  color:#c3cede;
+  background:linear-gradient(145deg,rgba(90,119,169,.09),rgba(12,16,25,.12));
+}
+
 </style>
 </head>
 <body>
