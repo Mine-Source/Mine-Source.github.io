@@ -348,7 +348,7 @@ const SITE = {
    · La versión y el botón "Descargar" se actualizan SOLOS con la última release de GitHub (campo github).
    · links = páginas del plugin en otras plataformas (deja "" las que no uses): spigot, modrinth, hangar, builtbybit, polymart, curseforge. */
 const PLUGINS = [
-  { id:"sourcecore", name:"SourceCore", cat:"Essentials · Rendimiento", status:"Preproducción", version:"1.0.8", hue:155,
+  { id:"sourcecore", name:"SourceCore", cat:"Essentials · Rendimiento", status:"En desarrollo", version:"1.0.8", hue:155,
     tagline:"La base modular para administrar tu servidor Paper.",
     desc:"Utilidades esenciales, protección básica y herramientas de diagnóstico y rendimiento, con módulos configurables desde el juego y persistencia SQLite.",
     features:["Utilidades y herramientas de administración","SourcePerformance: diagnóstico y alertas","Limitadores de entidades, objetos, redstone y bloques","Protección básica y validaciones","Panel GUI y módulos configurables","SQLite integrado"],
@@ -380,7 +380,7 @@ const PLUGINS = [
     github:"https://github.com/Mine-Source/Source-Warp", release:"https://github.com/Mine-Source/Source-Warp/releases",
     links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
 
-  { id:"sourceadmin", name:"SourceAdmin", cat:"Administración · Staff", status:"Preproducción", version:"1.0.0", hue:265,
+  { id:"sourceadmin", name:"SourceAdmin", cat:"Administración · Staff", status:"En desarrollo", version:"1.0.0", hue:265,
     tagline:"Herramientas de staff, sanciones y auditoría.",
     desc:"Centro de administración para Paper con gestión de jugadores, sanciones persistentes, staff mode, vanish, freeze, reportes, HelpOP, sugerencias, notas y registro de acciones.",
     features:["Perfiles y herramientas de administración","Ban, mute, kick, warn e historial persistente","Staff mode, vanish, freeze y staff chat","Reportes, HelpOP y sugerencias","Notas internas y auditoría exportable","Menús configurables; español e inglés"],
@@ -406,7 +406,7 @@ const PLUGINS = [
 
   { id:"sourcefishing", name:"SourceFishing", cat:"Pesca · Progresión", status:"En desarrollo", version:"2.0.0", hue:205,
     tagline:"Una experiencia de pesca con economía y progresión.",
-    desc:"Simulador de pesca donde influyen la zona, hora y clima, con minijuego de tensión, cañas, carnadas, mercado dinámico, misiones, torneos y conservación de capturas.",
+    desc:"Simulador de pesca donde influyen la zona, hora y clima, con minijuego de tensión, cañas, carnadas, mercado dinámico, misiones, torneos y conservación de capturas. El plugin.yml todavía conserva PescaPlus como nombre interno.",
     features:["Pesca contextual por bioma, hora y clima","Minijuego de tensión y capturas perfectas","Cañas, mejoras y carnadas","Mercado dinámico de oferta y demanda","Misiones diarias, torneos y récords","Vault opcional y saldo interno"],
     commands:["/pesca","/pesca coleccion","/pesca mercado","/pesca misiones","/pesca torneo"], tech:["Paper / Spigot (verificar build actual)","Java 21","Vault opcional"], mc:"1.21+", java:"21", platform:"Paper / Spigot",
     github:"https://github.com/Mine-Source/Source-Fishing", release:"https://github.com/Mine-Source/Source-Fishing/releases",
@@ -414,17 +414,17 @@ const PLUGINS = [
 
   { id:"sourcetreasure", name:"SourceTreasure", cat:"Exploración · Eventos", status:"En desarrollo", version:"1.0.0", hue:85,
     tagline:"Búsquedas del tesoro y eventos de exploración.",
-    desc:"Sistema de tesoros con mapas rastreables, eventos por niveles, cofres personalizados, botín editable, tienda y rankings para incentivar la exploración.",
+    desc:"Sistema de búsqueda del tesoro con mapas rastreables, eventos por niveles, cofres personalizados, botín editable, tienda y rankings. El nombre interno actual del plugin es TreasureQuest.",
     features:["Eventos globales por niveles de tesoro","Mapas con rastreo y distancia en pantalla","Cofres y botín personalizados","Tienda y recompensas configurables","Panel de eventos y rankings","Vault opcional; XP como alternativa"],
-    commands:["/tq","/tq shop","/tq events","/tq track","/tq top"], tech:["Paper 1.21.x","Java 21","Vault opcional"], mc:"1.21.x", java:"21", platform:"Paper",
+    commands:["/tq","/tq shop","/tq events","/tq track","/tq top"], tech:["Paper 1.21.4","Java 21","Vault opcional"], mc:"1.21.4", java:"21", platform:"Paper",
     github:"https://github.com/Mine-Source/Source-Treasure", release:"https://github.com/Mine-Source/Source-Treasure/releases",
     links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
 
-  { id:"anticheatvolt", name:"Source AnticheatVolt", cat:"Seguridad · Anticheat", status:"En desarrollo", version:"Modernización", hue:285,
-    tagline:"Protección anticheat para redes Paper y Velocity.",
-    desc:"Proyecto de modernización y rebranding del anticheat. La dirección objetivo es Paper como plataforma de servidor y Velocity como proxy; no se presenta todavía como una versión final certificada.",
-    features:["Identidad Source AnticheatVolt y comandos /volt","Modernización de módulos y detecciones heredadas","Integración de servidor Paper","Soporte de proxy Velocity como objetivo","Auditoría de seguridad y reducción de falsos positivos","Estado de compatibilidad sujeto a la finalización de la modernización"],
-    commands:["/volt","/volt alerts","/volt reload"], tech:["Paper 1.21.11","Java 21","Velocity (objetivo)"], mc:"1.21+", java:"21", platform:"Paper + Velocity",
+  { id:"anticheatvolt", name:"Source AnticheatVolt", cat:"Seguridad · Anticheat", status:"En desarrollo", version:"0.1.0", hue:285,
+    tagline:"Base de modernización anticheat derivada de Negativity.",
+    desc:"Proyecto de modernización y rebranding derivado de Negativity 2.7.3. El repositorio todavía conserva módulos e integraciones heredadas de Bungee, Geyser y Folia; la publicación final queda pendiente de su limpieza.",
+    features:["Base heredada de detecciones Negativity 2.7.3","Módulo Paper con API 1.21.11","Módulo Velocity presente en el repositorio","Limpieza de Bungee, Geyser y Folia pendiente"],
+    commands:["/negativity","/nreport","/nban","/nunban","/nkick","/nmod","/nlang","/nclearchat","/nlockchat","/nwarn"], tech:["Paper 1.21.11","Java 21","Velocity (módulo presente)","Compatibilidad heredada pendiente de retirar"], mc:"1.21.11+", java:"21", platform:"Paper + Velocity (limpieza pendiente)",
     github:"https://github.com/Mine-Source/Source-AnticheatVolt", release:"https://github.com/Mine-Source/Source-AnticheatVolt/releases",
     links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} }
 ];
