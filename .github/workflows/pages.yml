@@ -1,0 +1,70 @@
+# Copia este archivo en el repo de tu portafolio (tu-usuario.github.io) como:
+#   .github/workflows/pages.yml
+#
+# Qué hace:
+#   1. Busca la última release de TODOS tus repos públicos.
+#   2. Guarda el resultado en releases.json (el sitio lo lee, sin límites de API).
+#   3. Publica el sitio en GitHub Pages.
+#
+# Se ejecuta: al subir cambios a main, cada 30 minutos, a mano (botón "Run workflow")
+# y al instante cuando un plugin publica una release (ver release.yml).
+#
+# Requisito único: en el repo del portafolio ve a Settings → Pages
+# y en "Source" elige "GitHub Actions".
+
+name: Publicar portafolio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [plugin-release]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar releases.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          echo '{}' > releases.json
+          for repo in $(gh repo list "$OWNER" --visibility public --source --no-archived --limit 200 --json name -q '.[].name'); do
+            rel=$(gh api "repos/$OWNER/$repo/releases/latest" 2>/dev/null || true)
+            if [ -n "$rel" ] && echo "$rel" | jq -e '.tag_name' >/dev/null 2>&1; then
+              entry=$(echo "$rel" | jq '{tag: .tag_name, date: .published_at, body: (.body // ""), url: .html_url, assets: [.assets[] | {name: .name, size: .size, url: .browser_download_url, dl: .download_count}]}')
+              jq --arg r "$repo" --argjson e "$entry" '.[$r] = $e' releases.json > releases.tmp && mv releases.tmp releases.json
+              echo "✔ $repo → $(echo "$rel" | jq -r .tag_name)"
+            fi
+          done
+          cat releases.json | jq 'keys'
+
+      - name: Preparar sitio
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
