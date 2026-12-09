@@ -415,64 +415,83 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
 }
 
 
-/* ── detalles técnicos visibles en las tarjetas ── */
-#plugins .cover{
+/* Banner principal del catálogo: el fondo puede sustituirse por cualquier imagen.
+   Para usar una imagen, añade background-image:url("ruta/imagen.webp") a .plugin-banner. */
+#plugins .plugin-banner{
+  grid-column:1/-1;
+  position:relative;
+  min-height:clamp(150px,22vw,230px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  overflow:hidden;
   isolation:isolate;
+  padding:clamp(24px,5vw,54px);
+  border:1px solid rgba(225,232,240,.34);
+  border-radius:18px;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 58%),
-    repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.045) 17px 18px),
-    repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.045) 17px 18px),
-    #0a0c11 !important;
+    radial-gradient(ellipse at 78% 50%,rgba(190,199,212,.19),transparent 42%),
+    linear-gradient(112deg,#171b22 0%,#090b0f 52%,#202630 100%);
+  background-size:cover;
+  background-position:center;
 }
-#plugins .cover::before{
+#plugins .plugin-banner::before{
   content:"";
   position:absolute;
-  inset:9px;
-  z-index:1;
-  pointer-events:none;
-  border:1px solid rgba(225,232,240,.2);
-  background:
-    linear-gradient(#dce3eb,#dce3eb) left top/18px 1px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) left top/1px 18px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) right top/18px 1px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) right top/1px 18px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) left bottom/18px 1px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) left bottom/1px 18px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) right bottom/18px 1px no-repeat,
-    linear-gradient(#dce3eb,#dce3eb) right bottom/1px 18px no-repeat;
+  z-index:-1;
+  width:42%;aspect-ratio:1;
+  right:8%;top:50%;
+  transform:translateY(-50%) rotate(45deg);
+  border:1px solid rgba(235,240,248,.18);
+  box-shadow:0 0 0 18px rgba(235,240,248,.025),0 0 0 42px rgba(235,240,248,.018);
 }
-#plugins .cover::after{
-  content:"PAPER 1.21.11  /  JAVA 21";
+#plugins .plugin-banner::after{
+  content:"";
   position:absolute;
-  left:20px;
-  bottom:16px;
-  z-index:2;
-  color:rgba(235,240,246,.82);
-  font:500 9px/1.4 var(--mono);
-  letter-spacing:.12em;
-  text-shadow:0 1px 8px #000;
+  inset:10px;
+  border:1px solid rgba(235,240,248,.12);
+  border-radius:10px;
   pointer-events:none;
 }
-#plugins .cover b{
-  z-index:2;
-  color:#dfe4eb !important;
-  filter:none !important;
+.plugin-banner-copy{position:relative;z-index:1}
+.plugin-banner-kicker{
+  display:block;
+  margin-bottom:10px;
+  color:#aeb7c4;
+  font:500 10px/1.4 var(--mono);
+  letter-spacing:.2em;
 }
-#plugins .cover b.plugin-icon{
-  top:50%;right:16px;bottom:auto;left:auto;
-  width:112px;height:112px;display:grid;place-items:center;
-  font-size:inherit;line-height:1;transform:translateY(-50%);
-  color:#f4f7fb !important;
+.plugin-banner h3{
+  color:#f0f2f5;
+  font:700 clamp(22px,4vw,42px)/1.08 var(--display);
+  letter-spacing:-.045em;
 }
-#plugins .cover b.plugin-icon svg{
-  width:104px;height:104px;fill:none;stroke:currentColor;
-  stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;
-  opacity:1;vector-effect:non-scaling-stroke;
-  filter:drop-shadow(0 0 5px rgba(224,234,248,.22)) drop-shadow(0 4px 10px rgba(0,0,0,.42));
+.plugin-banner p{
+  margin-top:10px;
+  color:#a5adba;
+  font-size:13px;
 }
-.card:hover .cover b.plugin-icon{transform:translateY(calc(-50% - 3px))}
-#plugins .cover em{z-index:3}
-
+.plugin-banner-mark{
+  position:relative;z-index:1;
+  flex:none;
+  width:clamp(76px,12vw,132px);
+  aspect-ratio:1;
+  display:grid;place-items:center;
+  border:1px solid rgba(230,236,245,.32);
+  border-radius:26%;
+  color:#e6eaf0;
+  font:900 clamp(24px,4vw,48px)/1 var(--display);
+  letter-spacing:-.12em;
+  transform:rotate(-8deg);
+  text-shadow:0 0 24px rgba(220,230,245,.22);
+  box-shadow:inset 0 0 30px rgba(220,230,245,.06),0 12px 40px rgba(0,0,0,.28);
+}
+@media(max-width:560px){
+  #plugins .plugin-banner{min-height:150px;padding:24px 20px}
+  .plugin-banner-mark{width:66px;border-radius:18%}
+  .plugin-banner p{max-width:230px}
+}
 </style>
 </head>
 <body>
@@ -681,23 +700,7 @@ const statusColor = s => s==="Disponible" ? "#65e6a1" : s==="En desarrollo" ? "#
 const GH = `https://github.com/${SITE.github}`;
 const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-const pluginIcon = id => {
-  const icons = {
-    "source-core": '<svg viewBox="0 0 64 64"><path d="M32 5 55 18v28L32 59 9 46V18L32 5Z"/><path d="m9 18 23 13 23-13M32 31v28"/></svg>',
-    "source-chat": '<svg viewBox="0 0 64 64"><path d="M12 11h40v29H29L14 53V40h-2V11Z"/><path d="M22 22h20M22 30h13"/></svg>',
-    "source-economy": '<svg viewBox="0 0 64 64"><path d="M12 18c0-5 9-9 20-9s20 4 20 9-9 9-20 9-20-4-20-9Z"/><path d="M12 18v14c0 5 9 9 20 9 4 0 8-.5 11-1.6M12 32v14c0 5 9 9 20 9 4 0 7-.5 10-1.4"/><path d="m39 34 13 13m0-13L39 47"/></svg>',
-    "source-warp": '<svg viewBox="0 0 64 64"><path d="M14 7h36v50H14z"/><path d="M22 48V23a10 10 0 0 1 20 0v25M22 48h20"/></svg>',
-    "source-admin": '<svg viewBox="0 0 64 64"><path d="m32 6 22 8v16c0 14-9 23-22 29C19 53 10 44 10 30V14l22-8Z"/><path d="m21 32 7 7 16-17"/></svg>',
-    "source-cosmetics": '<svg viewBox="0 0 64 64"><path d="m32 5 7 22 20 5-20 7-7 20-7-20-20-7 20-5 7-22Z"/><path d="m51 7 2.5 7.5L61 17l-7.5 2.5L51 27l-2.5-7.5L41 17l7.5-2.5L51 7Z"/></svg>',
-    "source-games": '<svg viewBox="0 0 64 64"><path d="M18 17h28c9 0 15 8 13 17l-3 13c-1 6-8 8-13 4L34 42h-4l-9 9c-5 4-12 2-13-4L5 34c-2-9 4-17 13-17Z"/><path d="M19 25v14m-7-7h14M43 26h.1M50 34h.1"/></svg>',
-    "source-fishing": '<svg viewBox="0 0 64 64"><path d="M7 32c8-11 16-16 25-16s17 5 25 16c-8 11-16 16-25 16S15 43 7 32Z"/><path d="M7 32 2 22v20l5-10M32 16v32M42 23l9 9-9 9"/><circle cx="20" cy="28" r="1.5" fill="currentColor" stroke="none"/></svg>',
-    "source-treasure": '<svg viewBox="0 0 64 64"><path d="M8 26h48v29H8z"/><path d="M7 26v-6c0-8 10-13 25-13s25 5 25 13v6M8 26c0-10 9-16 24-16s24 6 24 16M32 26v29"/><path d="M28 35h8v11h-8z"/></svg>',
-    "source-anticheatvolt": '<svg viewBox="0 0 64 64"><path d="m32 6 22 8v16c0 14-9 23-22 29C19 53 10 44 10 30V14l22-8Z"/><path d="m37 15-17 23h13l-6 14 18-26H32l5-11Z"/></svg>'
-  };
-  return icons[id] || '<svg viewBox="0 0 64 64"><path d="M12 12h40v40H12zM22 32h20M32 22v20"/></svg>';
-};
-
-/* ── datos básicos ── */
+/* ── datos básicos ── ─/
 $('#navName').textContent = SITE.name.toUpperCase();
 $('#ghMain').href = GH;
 $('#aboutName').textContent = SITE.name;
@@ -821,10 +824,10 @@ async function fillRelease(p){
 /* ── tarjetas ── */
 const grid = $('#grid');
 function renderCards(){
-  grid.innerHTML = PLUGINS.map(p=>`
+  grid.innerHTML = `<div class="plugin-banner rv" role="img" aria-label="Banner de ejemplo Mine Source"><div class="plugin-banner-copy"><span class="plugin-banner-kicker">MINE SOURCE / PLUGIN ECOSYSTEM</span><h3>Built for your world.</h3><p>Herramientas premium para servidores Minecraft.</p></div><div class="plugin-banner-mark" aria-hidden="true">MS</div></div>` + PLUGINS.map(p=>`
   <article class="card rv" data-cat="${p.cat}" data-id="${p.id}" style="--h:${p.hue}" tabindex="0">
     <div class="in">
-      <div class="cover" style="--s:${statusColor(p.status)}"><em>${p.status}</em><b class="plugin-icon" aria-hidden="true">${pluginIcon(p.id)}</b></div>
+      <div class="cover" style="--s:${statusColor(p.status)}"><em>${p.status}</em></div>
       <div><h3>${p.name}</h3></div>
       <p>${p.tagline}</p>
       <div class="tags">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
