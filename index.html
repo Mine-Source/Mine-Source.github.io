@@ -284,15 +284,17 @@ h1 .g{background:linear-gradient(100deg,#fff 0%,#dce1e7 35%,#929ba7 62%,#fff 82%
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-/* Identidad visual Mine Source: negro, blanco y plata. */
+/* Arcoíris Mine Source: mismos reflejos y degradados del diseño original,
+   adaptados a la paleta cromática del voxel y sin el verde lima. */
 :root{
-  --rainbow:linear-gradient(110deg,#ffffff 0%,#dfe3e8 48%,#929aa5 100%);
+  --rainbow:linear-gradient(110deg,#62c8ff 0%,#788cff 48%,#ad83ff 100%);
 }
 .glow{
   background:radial-gradient(circle,
-    rgba(255,255,255,.13) 0%,
-    rgba(220,226,234,.10) 28%,
-    rgba(170,180,192,.065) 48%,
+    rgba(139,220,255,.13) 0%,
+    rgba(169,155,255,.10) 24%,
+    rgba(229,160,232,.075) 42%,
+    rgba(255,180,161,.045) 57%,
     transparent 73%);
   filter:blur(10px);
 }
@@ -301,64 +303,58 @@ h1 .g{
   background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:flow 9s linear infinite;
-  text-shadow:0 0 26px rgba(235,240,247,.12);
+  text-shadow:0 0 26px rgba(169,155,255,.09);
 }
 .pill{
-  border-color:rgba(225,232,240,.28);
-  background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(190,199,210,.045));
-  box-shadow:0 0 18px rgba(235,240,247,.045),0 0 30px rgba(180,190,202,.025);
+  border-color:rgba(139,220,255,.30);
+  background:linear-gradient(110deg,rgba(139,220,255,.09),rgba(169,155,255,.055),rgba(229,160,232,.035));
+  box-shadow:0 0 18px rgba(139,220,255,.06),0 0 30px rgba(169,155,255,.035);
 }
 .pill b{
   background:var(--rainbow);background-size:220% 100%;
-  box-shadow:0 0 10px rgba(255,255,255,.55),0 0 22px rgba(190,199,210,.22);
+  box-shadow:0 0 10px rgba(139,220,255,.8),0 0 22px rgba(229,160,232,.32);
 }
 .btn.p{
-  background:linear-gradient(115deg,#ffffff 0%,#e2e6eb 52%,#aeb6c0 100%);
-  color:#08090b;
-  border-color:rgba(255,255,255,.55);
-  box-shadow:0 10px 38px rgba(225,232,240,.18),0 0 30px rgba(190,199,210,.10);
+  background:var(--rainbow);background-size:220% 100%;
+  color:#101116;
+  box-shadow:0 10px 40px rgba(139,220,255,.20),0 0 28px rgba(169,155,255,.13);
 }
 .btn.p:hover{
-  box-shadow:0 16px 48px rgba(245,248,252,.25),0 0 38px rgba(190,199,210,.16);
+  box-shadow:0 16px 50px rgba(139,220,255,.27),0 0 36px rgba(229,160,232,.20);
 }
-.btn.s{
-  border-color:rgba(220,226,234,.25);
-  background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(180,190,202,.055));
-}
-.btn.s:hover{
-  border-color:rgba(240,244,249,.58);
-  box-shadow:0 0 24px rgba(225,232,240,.12);
-}
-#plugins .eyebrow,#sobre-mi .eyebrow,#contacto .eyebrow{
-  color:#dce2e9;
-  text-shadow:0 0 16px rgba(225,232,240,.16);
-}
-.pill{border-color:rgba(225,232,240,.30)}
 .marq span::after{
   background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 12px rgba(225,232,240,.22);
+  text-shadow:0 0 12px rgba(169,155,255,.35);
 }
 .cbox{
-  border-color:rgba(205,214,225,.20);
   background:
-    radial-gradient(800px 340px at 15% 0%,rgba(255,255,255,.035),transparent 70%),
-    radial-gradient(700px 320px at 85% 10%,rgba(190,199,210,.035),transparent 70%),
+    radial-gradient(800px 340px at 15% 0%,rgba(139,220,255,.035),transparent 70%),
+    radial-gradient(700px 320px at 85% 10%,rgba(169,155,255,.035),transparent 70%),
+    radial-gradient(500px 240px at 50% 100%,rgba(229,160,232,.018),transparent 75%),
     linear-gradient(180deg,#020203,#000);
-  box-shadow:0 0 34px rgba(220,226,234,.075),inset 0 1px 0 rgba(255,255,255,.07);
 }
 .cbox::before{
-  background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,255,255,.075) 72%,rgba(190,199,210,.055) 84%,transparent);
-}
-.cbox::after{
-  background:radial-gradient(700px 260px at 18% 0%,rgba(255,255,255,.10),transparent 72%),radial-gradient(700px 260px at 82% 0%,rgba(190,199,210,.09),transparent 72%),linear-gradient(180deg,#08090b 0%,#030406 55%,#010102 100%);
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(139,220,255,.065) 70%,rgba(169,155,255,.075) 78%,rgba(229,160,232,.055) 85%,rgba(255,180,161,.04) 91%,transparent);
 }
 .num{
   background:var(--rainbow);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
-.pill{color:#e6eaf0}
-.type::after{color:#e6eaf0;text-shadow:0 0 8px rgba(235,240,247,.65),0 0 18px rgba(190,199,210,.28)}
+
+/* Identidad cromática: azul eléctrico y violeta del icono Mine Source. */
+.btn.p{
+  background:linear-gradient(115deg,#62c8ff 0%,#788cff 52%,#ad83ff 100%);
+  color:#080b14;
+  box-shadow:0 10px 38px rgba(98,200,255,.24),0 0 30px rgba(120,140,255,.18),0 0 42px rgba(173,131,255,.10);
+}
+.btn.p:hover{
+  box-shadow:0 16px 48px rgba(98,200,255,.32),0 0 38px rgba(120,140,255,.26),0 0 48px rgba(173,131,255,.18);
+}
+.btn.s{border-color:rgba(120,140,255,.24);background:linear-gradient(110deg,rgba(98,200,255,.055),rgba(120,140,255,.075),rgba(173,131,255,.055))}
+.btn.s:hover{border-color:rgba(145,160,255,.58);box-shadow:0 0 24px rgba(120,140,255,.14)}
+#plugins .eyebrow,#sobre-mi .eyebrow,#contacto .eyebrow{color:#9d9cff;text-shadow:0 0 16px rgba(120,140,255,.28)}
+.pill{border-color:rgba(120,160,255,.34)}
 </style>
 </head>
 <body>
@@ -874,7 +870,7 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
         const centerDist=Math.hypot((sx-W*.5)*.9,sy-H*.5);
         const centerShade=1-Math.min(1,centerDist/(Math.max(W,H)*.68));
         const l=(34+h*.22)*(1-centerShade*.28);
-        const sat=0;
+        const sat=48+bump*18;
         const w=tw/2*.94, q=th/2*.94, y=sy-h;
         const shade=.12+centerShade*.28;
         ctx.save();
