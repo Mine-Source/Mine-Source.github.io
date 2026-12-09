@@ -505,8 +505,20 @@ function loadRelease(p){
   return p._relP;
 }
 function applyRelease(p,r){
-  const el=$(`.card[data-id="${p.id}"] .ver`); if(!el||!r) return;
-  el.textContent=r.tag; el.classList.add('live'); el.title='Última release publicada en GitHub';
+  if(!r) return;
+  p.status='Disponible';
+  p.version=r.tag;
+  const card=$(`.card[data-id="${p.id}"]`);
+  if(!card) return;
+  const el=$('.ver',card);
+  if(el){el.textContent=r.tag;el.classList.add('live');el.title='Última release publicada en GitHub';}
+  const badge=$('.cover em',card);
+  if(badge) badge.textContent='Disponible';
+  const cover=$('.cover',card);
+  if(cover) cover.style.setProperty('--s',statusColor('Disponible'));
+  const available=PLUGINS.filter(plugin=>plugin.status==='Disponible').length;
+  const stat=$('#stats .num')[1];
+  if(stat){stat.dataset.n=available;stat.textContent=available;}
 }
 async function fillRelease(p){
   const box=$('#rel'), dl=$('#dl'); if(!box) return;
