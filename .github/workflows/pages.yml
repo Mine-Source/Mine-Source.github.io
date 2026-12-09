@@ -18,7 +18,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [plugin-release]
@@ -52,17 +52,49 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
+        shell: bash
         run: |
+          set -euo pipefail
+          repos=(
+            Source-Core
+            Source-Chat
+            Source-Economy
+            Source-Warp
+            Source-Admin
+            Source-Cosmetics
+            Source-Games
+            Source-Fishing
+            Source-Treasure
+            Source-AnticheatVolt
+          )
           echo '{}' > releases.json
-          for repo in $(gh repo list "$OWNER" --visibility public --source --no-archived --limit 200 --json name -q '.[].name'); do
-            rel=$(gh api "repos/$OWNER/$repo/releases?per_page=100" 2>/dev/null | jq -c '[.[] | select(.draft == false and .prerelease == false)] | sort_by(.published_at) | last // empty' || true)
-            if [ -n "$rel" ] && echo "$rel" | jq -e '.tag_name' >/dev/null 2>&1; then
-              entry=$(echo "$rel" | jq '{tag: .tag_name, date: .published_at, body: (.body // ""), url: .html_url, assets: [.assets[] | {name: .name, size: .size, url: .browser_download_url, dl: .download_count}]}')
-              jq --arg r "$repo" --argjson e "$entry" '.[$r] = $e' releases.json > releases.tmp && mv releases.tmp releases.json
-              echo "✔ $repo → $(echo "$rel" | jq -r .tag_name)"
+          for repo in "${repos[@]}"; do
+            echo "Consultando $OWNER/$repo"
+            response=$(gh api "repos/$OWNER/$repo/releases?per_page=100" 2>/dev/null || echo '[]')
+            rel=$(jq -c '[.[] | select(.draft == false)] | sort_by(.published_at // .created_at) | last // empty' <<< "$response")
+            if [[ -z "$rel" ]]; then
+              echo "— Sin releases publicadas: $repo"
+              continue
             fi
+            entry=$(jq -c '{
+              tag: .tag_name,
+              date: .published_at,
+              body: (.body // ""),
+              url: .html_url,
+              prerelease: (.prerelease // false),
+              assets: [.assets[] | {
+                name: .name,
+                size: .size,
+                url: .browser_download_url,
+                dl: (.download_count // 0)
+              }]
+            }' <<< "$rel")
+            jq --arg r "$repo" --argjson e "$entry" '.[$r] = $e' releases.json > releases.tmp
+            mv releases.tmp releases.json
+            echo "✔ $repo → $(jq -r '.tag' <<< "$entry")"
           done
-          cat releases.json | jq 'keys'
+          echo "Catálogo generado:"
+          jq 'to_entries | map({repo: .key, tag: .value.tag, prerelease: .value.prerelease})' releases.json
 
       - name: Preparar sitio
         run: |
