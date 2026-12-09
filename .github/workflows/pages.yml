@@ -73,5 +73,9 @@ jobs:
         with:
           path: _site
 
+      # Allow the repository's automatic Pages build to finish first.
+      - name: Wait for automatic Pages build
+        run: sleep 60
+
       - id: deployment
         uses: actions/deploy-pages@v4
