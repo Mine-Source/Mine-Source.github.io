@@ -788,13 +788,14 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
         const sx=ox+(i-j)*tw/2, sy=oy+(i+j)*th/2;
         const d=Math.hypot(sx-mx,sy-my), bump=Math.max(0,1-d/230); 
         const h=26+(Math.sin(i*.42+t*.0012)+Math.cos(j*.5-t*.001)+Math.sin((i+j)*.28+t*.0009))*11+bump*bump*70;
-        const hue=0, l=30+h*.22;
+        const hue=(205+i*7+j*4)%360, l=25+h*.18;
+        const sat=27+bump*10;
         const w=tw/2*.94, q=th/2*.94, y=sy-h;
-        ctx.fillStyle=`hsl(0 0% ${l+14}%)`;
+        ctx.fillStyle=`hsl(${hue} ${sat}% ${l+10}%)`;
         ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx-w,y);ctx.fill();
-        ctx.fillStyle=`hsl(0 0% ${l*.58}%)`;
+        ctx.fillStyle=`hsl(${hue} ${Math.max(18,sat-5)}% ${l*.52}%)`;
         ctx.beginPath();ctx.moveTo(sx-w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.fill();
-        ctx.fillStyle=`hsl(0 0% ${l*.38}%)`;
+        ctx.fillStyle=`hsl(${(hue+12)%360} ${Math.max(16,sat-8)}% ${l*.31}%)`;
         ctx.beginPath();ctx.moveTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx+w,sy);ctx.fill();
       }
     }
