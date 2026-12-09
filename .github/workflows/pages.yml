@@ -70,7 +70,7 @@ jobs:
           echo '{}' > releases.json
           for repo in "${repos[@]}"; do
             echo "Consultando $OWNER/$repo"
-            response=$(gh api "repos/$OWNER/$repo/releases?per_page=100" 2>/dev/null || echo '[]')
+            response=$(gh api "repos/$OWNER/$repo/releases?per_page=100")
             rel=$(jq -c '[.[] | select(.draft == false)] | sort_by(.published_at // .created_at) | last // empty' <<< "$response")
             if [[ -z "$rel" ]]; then
               echo "— Sin releases publicadas: $repo"
@@ -94,6 +94,9 @@ jobs:
             echo "✔ $repo → $(jq -r '.tag' <<< "$entry")"
           done
           echo "Catálogo generado:"
+          count=$(jq 'length' releases.json)
+          echo "Plugins con releases publicadas: $count / ${#repos[@]}"
+          if [[ "$count" -eq 0 ]]; then echo "ERROR: no se pudo obtener ninguna release"; exit 1; fi
           jq 'to_entries | map({repo: .key, tag: .value.tag, prerelease: .value.prerelease})' releases.json
 
       - name: Preparar sitio
