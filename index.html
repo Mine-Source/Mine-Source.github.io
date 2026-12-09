@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portafolio · Plugins de Minecraft</title>
-<meta name="description" content="Portafolio de plugins premium para Minecraft Paper/Spigot.">
+<title>Mine Source · Ecosistema de plugins para Minecraft</title>
+<meta name="description" content="Ecosistema Mine Source: plugins modulares para servidores Minecraft Paper y Velocity.">
 <meta name="theme-color" content="#06070a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='%237dff7a'/%3E%3Cpath d='M16 5l9 5-9 5-9-5z' fill='%23c8ffc6'/%3E%3Cpath d='M16 15v12l-9-5V10z' fill='%2338e1ff' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,62 +335,98 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    ✏️  CONFIGURACIÓN — edita solo esta parte
    ═══════════════════════════════════════════ */
 const SITE = {
-  name: "Tu Nombre",              // aparece en el menú y el pie
-  github: "tu-usuario",           // tu usuario de GitHub
-  bio: "Desarrollo plugins premium para Minecraft (Paper/Spigot) con foco en experiencia de jugador, GUI configurables y rendimiento. Cada proyecto se compila con GitHub Actions y se entrega listo para usar.",
-  phrases: ["Plugins premium para Paper 1.21+","Menús GUI configurables en YAML","Java 21 · Maven · GitHub Actions","Hechos para servidores que quieren destacar"],
-  stack: ["Java 21","Paper API","Spigot","Maven","SQLite","MySQL","YAML","GitHub Actions"],
-  contact: { discord: "", email: "", github: true },  // discord: "https://discord.gg/xxxx" · email: "tu@correo.com"
-  /* Tus perfiles de vendedor/autor en cada tienda (salen en la sección Contacto). Deja "" las que no uses. */
-  profiles: {
-    spigot:     "",   // https://www.spigotmc.org/members/tu-usuario.12345/
-    modrinth:   "",   // https://modrinth.com/user/tu-usuario
-    hangar:     "",   // https://hangar.papermc.io/TuUsuario
-    builtbybit: "",   // https://builtbybit.com/members/tu-usuario.12345/
-    polymart:   "",   // https://polymart.org/user/tu-usuario.12345
-    curseforge: ""    // https://www.curseforge.com/members/tu-usuario
-  }
+  name: "Mine Source",
+  github: "Mine-Source",
+  bio: "Creamos plugins para Minecraft con una filosofía modular: cada proyecto tiene una responsabilidad clara, interfaces configurables y una integración cuidada con el resto del ecosistema. Nuestro objetivo es ofrecer herramientas potentes, mantenibles y fáciles de administrar.",
+  phrases: ["Un ecosistema de plugins para Minecraft","Paper 1.21.11 · Java 21","Herramientas modulares, integradas y configurables","Desarrollado por Mine Source"],
+  stack: ["Java 21","Paper API","Velocity","Adventure / MiniMessage","SQLite","Vault","PlaceholderAPI","GitHub Actions"],
+  contact: { discord: "", email: "", github: true },
+  profiles: { spigot: "", modrinth: "", hangar: "", builtbybit: "", polymart: "", curseforge: "" }
 };
 
 /* Para añadir un plugin nuevo: copia un bloque y cambia los datos. hue = color de la tarjeta (0-360).
    · La versión y el botón "Descargar" se actualizan SOLOS con la última release de GitHub (campo github).
    · links = páginas del plugin en otras plataformas (deja "" las que no uses): spigot, modrinth, hangar, builtbybit, polymart, curseforge. */
 const PLUGINS = [
-  { id:"sourcewarp", name:"SourceWarp", cat:"Teletransporte", status:"Disponible", version:"1.0.0", hue:150,
-    tagline:"Sistema premium de teletransporte todo en uno.",
-    desc:"Warps, tiendas de jugadores, homes, TPA, RTP, spawn y portales, todo con menús GUI definidos en YAML.",
-    features:["Warps y player warps / tiendas","Homes con GUI","TPA entre jugadores","Random teleport (RTP)","Spawn y portales","Menús 100% editables en YAML"],
-    commands:["/warp <nombre>","/home","/tpa <jugador>","/rtp","/spawn"],
-    tech:["Paper 1.21+","Java 21","YAML"], mc:"1.21+", java:"21", platform:"Paper",
-    github:"https://github.com/tu-usuario/SourceWarp", release:"https://github.com/tu-usuario/SourceWarp/releases",
-    links:{ spigot:"https://www.spigotmc.org/resources/TU-RECURSO", modrinth:"https://modrinth.com/plugin/sourcewarp", hangar:"", builtbybit:"", polymart:"", curseforge:"" } },
+  { id:"sourcecore", name:"SourceCore", cat:"Essentials · Rendimiento", status:"Preproducción", version:"1.0.8", hue:155,
+    tagline:"La base modular para administrar tu servidor Paper.",
+    desc:"Utilidades esenciales, protección básica y herramientas de diagnóstico y rendimiento, con módulos configurables desde el juego y persistencia SQLite.",
+    features:["Utilidades y herramientas de administración","SourcePerformance: diagnóstico y alertas","Limitadores de entidades, objetos, redstone y bloques","Protección básica y validaciones","Panel GUI y módulos configurables","SQLite integrado"],
+    commands:["/sourcecore","/sourcecore setup"], tech:["Paper 1.21.11","Java 21","SQLite","PlaceholderAPI opcional"], mc:"1.21.11", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Core", release:"https://github.com/Mine-Source/Source-Core/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
 
-  { id:"sourcetravel", name:"SourceTravel", cat:"Teletransporte", status:"Disponible", version:"1.0.0", hue:195,
-    tagline:"Viajes instantáneos con una experiencia GUI-first.",
-    desc:"Plugin de teletransportación premium para Spigot/Paper pensado para que todo se haga desde menús: warps, homes, RTP, portales y TPA.",
-    features:["Enfoque GUI-first","Warps y homes","RTP configurable","Portales","TPA con solicitudes","Compatible Spigot y Paper"],
-    commands:["/warps","/homes","/rtp","/tpa <jugador>"],
-    tech:["Spigot","Paper","GitHub Actions"], mc:"1.20+", java:"17+", platform:"Spigot / Paper",
-    github:"https://github.com/tu-usuario/SourceTravel", release:"https://github.com/tu-usuario/SourceTravel/releases",
-    links:{ spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" } },
+  { id:"sourcechat", name:"SourceChat", cat:"Chat · Comunicación", status:"Disponible", version:"4.1.1", hue:195,
+    tagline:"Chat social, canales y moderación en un solo sistema.",
+    desc:"Sistema modular de comunicación para Paper con canales, mensajes privados, anuncios, filtros, anti-spam, herramientas de moderación e integración opcional con Discord.",
+    features:["Formatos y canales configurables","Mensajes privados, menciones y emojis","Moderación, filtros y anti-spam","Anuncios y mensajes de entrada/salida","SourceMail y funciones sociales","Vault, PlaceholderAPI, LuckPerms y Discord opcionales"],
+    commands:["/sourcechat","/msg","/reply"], tech:["Paper 1.21.11","Java 21","MiniMessage","Vault / PAPI opcionales"], mc:"1.21.11", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Chat", release:"https://github.com/Mine-Source/Source-Chat/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
 
-  { id:"economycore", name:"EconomyCore", cat:"Economía", status:"Disponible", version:"1.0.0", hue:45,
-    tagline:"El núcleo económico de tu servidor.",
-    desc:"Plugin de economía para Paper 1.21 con almacenamiento en SQLite o MySQL, pensado como base sólida para tiendas, trabajos y otros sistemas.",
-    features:["Almacenamiento SQLite o MySQL","Balance y pagos entre jugadores","Ranking de jugadores","Diseñado para Paper 1.21","Java 21","Compilación automática con Actions"],
-    commands:["/bal","/pay <jugador> <cantidad>","/baltop"],
-    tech:["Paper 1.21","Java 21","SQLite","MySQL"], mc:"1.21+", java:"21", platform:"Paper",
-    github:"https://github.com/tu-usuario/EconomyCore", release:"https://github.com/tu-usuario/EconomyCore/releases",
-    links:{ spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" } },
+  { id:"sourceeconomy", name:"SourceEconomy", cat:"Economía", status:"En desarrollo", version:"1.0.0", hue:45,
+    tagline:"Una suite económica completa administrada desde el juego.",
+    desc:"Economía multimoneda con tienda, mercados personalizados, subastas, bazaar, NPC traders, intercambios, tiendas de jugadores, bancos, bolsa, empresas, tesorería, impuestos y analítica.",
+    features:["Monedas y cuentas múltiples","Tienda, mercados y tiendas de jugadores","Casa de subastas y bazaar con órdenes","Bancos, empresas y bolsa de valores","Impuestos, comisiones y tesorería","SQLite transaccional e integración Vault opcional"],
+    commands:["/eco","/balance","/pay","/ah","/bazaar"], tech:["Paper 1.21.11+","Java 21","SQLite","Vault opcional"], mc:"1.21.11+", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Economy", release:"https://github.com/Mine-Source/Source-Economy/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
 
-  { id:"anticheatvolt", name:"AnticheatVolt", cat:"Seguridad", status:"En desarrollo", version:"Beta", hue:285,
-    tagline:"Anticheat propio para mantener el juego limpio.",
-    desc:"Sistema anticheat en desarrollo, creado desde cero para detectar ventajas ilegítimas sin castigar a los jugadores legítimos.",
-    features:["Detecciones por módulos","Alertas para el staff","Configuración flexible","Enfoque en pocos falsos positivos"],
-    commands:["/volt alerts","/volt reload"],
-    tech:["Paper","Java","YAML"], mc:"1.21+", java:"21", platform:"Paper",
-    github:"https://github.com/tu-usuario/AnticheatVolt", release:"",
-    links:{ spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" } }
+  { id:"sourcewarp", name:"SourceWarp", cat:"Teletransporte", status:"Preproducción", version:"1.0.0", hue:175,
+    tagline:"Todo el movimiento de tus jugadores, en una sola suite.",
+    desc:"Warps públicos y de jugadores, homes, TPA, RTP seguro, spawn, portales, back y herramientas de staff, con menús GUI y configuración editable.",
+    features:["Warps del servidor y warps de jugadores","Homes y favoritos","TPA y teletransporte aleatorio seguro","Spawn por mundo y grupos","Portales, back y top","Menús, textos y sonidos configurables"],
+    commands:["/sw","/warp","/home","/tpa","/rtp","/spawn"], tech:["Paper 1.21+","Java 21","Vault / PAPI opcionales"], mc:"1.21+", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Warp", release:"https://github.com/Mine-Source/Source-Warp/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
+
+  { id:"sourceadmin", name:"SourceAdmin", cat:"Administración · Staff", status:"Preproducción", version:"1.0.0", hue:265,
+    tagline:"Herramientas de staff, sanciones y auditoría.",
+    desc:"Centro de administración para Paper con gestión de jugadores, sanciones persistentes, staff mode, vanish, freeze, reportes, HelpOP, sugerencias, notas y registro de acciones.",
+    features:["Perfiles y herramientas de administración","Ban, mute, kick, warn e historial persistente","Staff mode, vanish, freeze y staff chat","Reportes, HelpOP y sugerencias","Notas internas y auditoría exportable","Menús configurables; español e inglés"],
+    commands:["/sourceadmin","/report","/helpop"], tech:["Paper 1.21.11","Java 21","SQLite","LuckPerms / PAPI opcionales"], mc:"1.21.11", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Admin", release:"https://github.com/Mine-Source/Source-Admin/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
+
+  { id:"sourcecosmetics", name:"SourceCosmetics", cat:"Cosméticos · Personalización", status:"Preproducción", version:"1.0.0", hue:320,
+    tagline:"Una tienda de cosméticos independiente de tu plugin de chat.",
+    desc:"Tienda GUI con un amplio catálogo de tags, colores y degradados, mensajes y títulos de entrada, partículas y estelas. Compatible con cualquier plugin de chat mediante metadatos y PlaceholderAPI.",
+    features:["Tienda de cosméticos y catálogo inicial amplio","Tags y colores/degradados de nombre y chat","Mensajes y títulos de entrada/salida","Partículas y estelas","Moneda interna o economía externa con Vault","Integración opcional con SourceChat o cualquier chat compatible"],
+    commands:["/cosmetics","/scosmetics check","/scosmetics coins"], tech:["Paper 1.21.11+","Java 21","Vault / PlaceholderAPI opcionales"], mc:"1.21.11+", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Cosmetics", release:"https://github.com/Mine-Source/Source-Cosmetics/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
+
+  { id:"sourcegames", name:"SourceGames", cat:"Minijuegos · Eventos", status:"Preproducción", version:"1.4.4", hue:25,
+    tagline:"Eventos automáticos y minijuegos para cualquier servidor.",
+    desc:"Sistema de arenas y eventos con minijuegos configurables, panel de administración, estadísticas, rankings, recompensas y control seguro de partidas.",
+    features:["Eventos automáticos y partidas manuales","Arenas configurables desde GUI","Minijuegos y modos independientes","Perfiles, estadísticas y rankings","Recompensas con objetos, puntos, comandos y Vault opcional","Protección de partidas y reglas de salida"],
+    commands:["/games","/games join","/games profile","/games top","/games admin"], tech:["Paper 1.21.11","Java 21","Vault / PlaceholderAPI opcionales"], mc:"1.21.11", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Games", release:"https://github.com/Mine-Source/Source-Games/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
+
+  { id:"sourcefishing", name:"SourceFishing", cat:"Pesca · Progresión", status:"En desarrollo", version:"2.0.0", hue:205,
+    tagline:"Una experiencia de pesca con economía y progresión.",
+    desc:"Simulador de pesca donde influyen la zona, hora y clima, con minijuego de tensión, cañas, carnadas, mercado dinámico, misiones, torneos y conservación de capturas.",
+    features:["Pesca contextual por bioma, hora y clima","Minijuego de tensión y capturas perfectas","Cañas, mejoras y carnadas","Mercado dinámico de oferta y demanda","Misiones diarias, torneos y récords","Vault opcional y saldo interno"],
+    commands:["/pesca","/pesca coleccion","/pesca mercado","/pesca misiones","/pesca torneo"], tech:["Paper / Spigot (verificar build actual)","Java 21","Vault opcional"], mc:"1.21+", java:"21", platform:"Paper / Spigot",
+    github:"https://github.com/Mine-Source/Source-Fishing", release:"https://github.com/Mine-Source/Source-Fishing/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
+
+  { id:"sourcetreasure", name:"SourceTreasure", cat:"Exploración · Eventos", status:"En desarrollo", version:"1.0.0", hue:85,
+    tagline:"Búsquedas del tesoro y eventos de exploración.",
+    desc:"Sistema de tesoros con mapas rastreables, eventos por niveles, cofres personalizados, botín editable, tienda y rankings para incentivar la exploración.",
+    features:["Eventos globales por niveles de tesoro","Mapas con rastreo y distancia en pantalla","Cofres y botín personalizados","Tienda y recompensas configurables","Panel de eventos y rankings","Vault opcional; XP como alternativa"],
+    commands:["/tq","/tq shop","/tq events","/tq track","/tq top"], tech:["Paper 1.21.x","Java 21","Vault opcional"], mc:"1.21.x", java:"21", platform:"Paper",
+    github:"https://github.com/Mine-Source/Source-Treasure", release:"https://github.com/Mine-Source/Source-Treasure/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} },
+
+  { id:"anticheatvolt", name:"Source AnticheatVolt", cat:"Seguridad · Anticheat", status:"En desarrollo", version:"Modernización", hue:285,
+    tagline:"Protección anticheat para redes Paper y Velocity.",
+    desc:"Proyecto de modernización y rebranding del anticheat. La dirección objetivo es Paper como plataforma de servidor y Velocity como proxy; no se presenta todavía como una versión final certificada.",
+    features:["Identidad Source AnticheatVolt y comandos /volt","Modernización de módulos y detecciones heredadas","Integración de servidor Paper","Soporte de proxy Velocity como objetivo","Auditoría de seguridad y reducción de falsos positivos","Estado de compatibilidad sujeto a la finalización de la modernización"],
+    commands:["/volt","/volt alerts","/volt reload"], tech:["Paper 1.21.11","Java 21","Velocity (objetivo)"], mc:"1.21+", java:"21", platform:"Paper + Velocity",
+    github:"https://github.com/Mine-Source/Source-AnticheatVolt", release:"https://github.com/Mine-Source/Source-AnticheatVolt/releases",
+    links:{spigot:"",modrinth:"",hangar:"",builtbybit:"",polymart:"",curseforge:""} }
 ];
 /* ═══════════════════════════════════════════ */
 
