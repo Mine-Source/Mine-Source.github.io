@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio · Plugins de Minecraft</title>
+<meta name="description" content="Portafolio de plugins premium para Minecraft Paper/Spigot.">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='%237dff7a'/%3E%3Cpath d='M16 5l9 5-9 5-9-5z' fill='%23c8ffc6'/%3E%3Cpath d='M16 15v12l-9-5V10z' fill='%2338e1ff' opacity='.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070a; --bg2:#0b0d12; --fg:#eef2f7; --mut:#8b93a3; --line:rgba(255,255,255,.08);
+  --a:#7dff7a; --b:#38e1ff; --c:#a78bfa;
+  --glass:rgba(255,255,255,.035);
+  --r:22px;
+  --display:'Unbounded',system-ui,sans-serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--a);color:#021}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#222833;border-radius:10px}
+
+/* grain + cursor glow */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(125,255,122,.10),rgba(56,225,255,.05) 40%,transparent 70%);transition:opacity .4s;will-change:transform}
+.wrap{width:min(1180px,92vw);margin:0 auto;position:relative;z-index:2}
+
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(10,12,17,.65);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.02em;margin-right:14px}
+.logo i{width:22px;height:22px;display:block;background:conic-gradient(from 210deg,var(--a),var(--b),var(--c),var(--a));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:spin 8s linear infinite}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+nav a.l{font-size:13px;color:var(--mut);padding:8px 12px;border-radius:999px;transition:.25s}
+nav a.l:hover,nav a.l.on{color:var(--fg);background:rgba(255,255,255,.07)}
+.kbtn{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);padding:8px 12px;border:1px solid var(--line);border-radius:999px;margin-left:6px;transition:.25s;font-family:var(--mono)}
+.kbtn:hover{color:var(--fg);border-color:rgba(255,255,255,.25)}
+kbd{font-family:var(--mono);font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.05)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+#voxel{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  -webkit-mask-image:radial-gradient(ellipse 70% 65% at 62% 48%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 70% 65% at 62% 48%,#000 25%,transparent 78%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(transparent,var(--bg));z-index:1}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--a);padding:7px 14px;border:1px solid rgba(125,255,122,.25);border-radius:999px;background:rgba(125,255,122,.06)}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6.2vw,86px);line-height:1.02;letter-spacing:-.035em;margin:26px 0 22px}
+h1 .g{background:linear-gradient(100deg,var(--a),var(--b) 40%,var(--c) 70%,var(--a));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:250% 0}}
+.sub{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:560px}
+.type{font-family:var(--mono);color:var(--fg);margin-top:18px;font-size:14px;min-height:24px}
+.type::after{content:"▍";color:var(--a);animation:blink 1s steps(2) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:#03130a;box-shadow:0 10px 40px rgba(125,255,122,.25)}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(56,225,255,.35)}
+.btn.s{border:1px solid var(--line);background:var(--glass)}
+.btn.s:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}
+.btn svg{width:16px;height:16px}
+
+/* terminal */
+.term{border:1px solid var(--line);border-radius:18px;background:rgba(8,10,14,.78);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(125,255,122,.04) inset;overflow:hidden;transform:perspective(1200px) rotateY(-8deg) rotateX(3deg);transition:transform .6s}
+.term:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--mut)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:auto;margin-right:auto}
+.term pre{font-family:var(--mono);font-size:12px;line-height:1.75;padding:16px 18px;height:290px;overflow:hidden;white-space:pre-wrap;color:#b6bfce}
+.term .t{color:#5c6578}.term .i{color:var(--b)}.term .ok{color:var(--a)}.term .w{color:#ffd166}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);background:linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg));overflow:hidden;padding:20px 0;position:relative;z-index:2}
+.marq div{display:flex;gap:56px;width:max-content;animation:mq 32s linear infinite}
+.marq span{font-family:var(--display);font-weight:500;font-size:15px;color:#4b5365;white-space:nowrap;display:flex;align-items:center;gap:56px;text-transform:uppercase;letter-spacing:.06em}
+.marq span::after{content:"◆";color:var(--a);font-size:9px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:120px 0;position:relative}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--a);letter-spacing:.18em;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,52px);letter-spacing:-.03em;line-height:1.08;margin:14px 0 14px}
+.lead{color:var(--mut);max-width:560px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);transition:.25s;background:var(--glass)}
+.chip:hover{color:var(--fg)}
+.chip.on{color:#03130a;background:var(--a);border-color:var(--a);box-shadow:0 0 24px rgba(125,255,122,.35)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{--x:50%;--y:50%;--h:150;position:relative;border-radius:var(--r);padding:1px;cursor:pointer;transition:transform .15s ease-out,opacity .4s;transform-style:preserve-3d;
+  background:radial-gradient(420px circle at var(--x) var(--y),hsla(var(--h),100%,70%,.65),transparent 45%),var(--line)}
+.card .in{position:relative;height:100%;border-radius:calc(var(--r) - 1px);background:linear-gradient(180deg,#0e1117,#090b0f);padding:26px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.card .in::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x) var(--y),hsla(var(--h),100%,60%,.10),transparent 60%);pointer-events:none}
+.cover{height:130px;border-radius:14px;position:relative;overflow:hidden;border:1px solid var(--line);
+  background:
+   linear-gradient(135deg,hsla(var(--h),90%,55%,.35),hsla(calc(var(--h) + 70),90%,55%,.15)),
+   repeating-conic-gradient(rgba(255,255,255,.05) 0 25%,transparent 0 50%) 0 0/18px 18px,#0a0c11}
+.cover b{position:absolute;right:14px;bottom:2px;font-family:var(--display);font-weight:900;font-size:78px;line-height:1;color:hsla(var(--h),100%,75%,.9);filter:drop-shadow(0 6px 24px hsla(var(--h),100%,60%,.6));letter-spacing:-.05em;transition:transform .5s}
+.card:hover .cover b{transform:translateY(-6px) scale(1.06) rotate(-3deg)}
+.cover em{position:absolute;left:12px;top:12px;font-style:normal;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid var(--line);backdrop-filter:blur(6px);display:flex;align-items:center;gap:7px}
+.cover em::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--s,#7dff7a);box-shadow:0 0 10px var(--s,#7dff7a)}
+.card h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
+.card p{color:var(--mut);font-size:14px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.05);color:#aab3c3}
+.foot{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--mut);padding-top:14px;border-top:1px dashed var(--line)}
+.foot .go{display:flex;align-items:center;gap:6px;color:var(--fg);transition:gap .25s,color .25s}
+.card:hover .go{gap:12px;color:hsl(var(--h),100%,72%)}
+.card.hide{display:none}
+.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:var(--r);padding:60px 20px;color:var(--mut);font-family:var(--mono);font-size:13px}
+.add{border:1px dashed rgba(255,255,255,.14);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;color:var(--mut);min-height:300px;transition:.3s}
+.add:hover{border-color:var(--a);color:var(--fg);background:rgba(125,255,122,.04)}
+.add b{font-family:var(--display);font-size:42px;color:var(--a);font-weight:500}
+.add code{font-family:var(--mono);font-size:11px;color:#6d7689}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bx{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));overflow:hidden;transition:border-color .3s}
+.bx:hover{border-color:rgba(255,255,255,.2)}
+.bx h4{font-family:var(--display);font-weight:700;font-size:18px;margin-bottom:8px;letter-spacing:-.02em}
+.bx p{color:var(--mut);font-size:14px}
+.b1{grid-column:span 4;display:flex;gap:26px;align-items:center}
+.b2{grid-column:span 2}
+.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+.avatar{width:120px;height:120px;border-radius:26px;flex:none;object-fit:cover;border:1px solid var(--line);background:conic-gradient(from 200deg,var(--a),var(--b),var(--c),var(--a));transform:rotate(-4deg);transition:transform .5s}
+.b1:hover .avatar{transform:rotate(3deg) scale(1.05)}
+.num{font-family:var(--display);font-weight:900;font-size:64px;line-height:1;letter-spacing:-.05em;background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.stats small{display:block;font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:6px}
+.stats .num{font-size:40px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(125,255,122,.08);border:1px solid rgba(125,255,122,.2);margin-bottom:18px;color:var(--a)}
+.ico svg{width:20px;height:20px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stack span{font-family:var(--mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--glass)}
+
+/* contact */
+.cbox{position:relative;border:1px solid var(--line);border-radius:34px;padding:clamp(40px,7vw,90px) 30px;text-align:center;overflow:hidden;background:radial-gradient(800px 340px at 50% 0%,rgba(125,255,122,.10),transparent 70%),linear-gradient(180deg,#0c0f14,#080a0d)}
+.cbox::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(56,225,255,.18) 85%,transparent);animation:rot 10s linear infinite;z-index:0}
+.cbox::after{content:"";position:absolute;inset:1px;border-radius:33px;background:linear-gradient(180deg,#0c0f14,#080a0d);z-index:0}
+.cbox>*{position:relative;z-index:1}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cbox h2{font-size:clamp(30px,5vw,64px);max-width:780px;margin:14px auto 18px}
+.cbox .cta{justify-content:center}
+footer{padding:34px 0 50px;border-top:1px solid var(--line);color:var(--mut);font-family:var(--mono);font-size:12px;position:relative;z-index:2}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(3,4,6,.7);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.open{opacity:1;pointer-events:auto}
+.modal{width:min(760px,100%);max-height:90svh;overflow:auto;border:1px solid var(--line);border-radius:28px;background:#0a0c11;box-shadow:0 40px 120px rgba(0,0,0,.8);transform:translateY(24px) scale(.97);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.ov.open .modal{transform:none}
+.mh{position:relative;padding:38px 38px 26px;background:linear-gradient(135deg,hsla(var(--h),90%,50%,.25),transparent 70%);border-bottom:1px solid var(--line)}
+.mh h3{font-family:var(--display);font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.03em}
+.mh p{color:var(--mut);margin-top:8px;max-width:520px}
+.x{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.x:hover{background:rgba(255,255,255,.08)}
+.mb{padding:30px 38px 38px;display:grid;gap:26px}
+.mb h5{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:12px;font-weight:500}
+.feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.feat li{font-size:14px;color:#c2c9d6;padding-left:22px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;background:hsl(var(--h),100%,65%);transform:rotate(45deg) scale(.8);border-radius:2px}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:13px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#07090c;margin-bottom:8px;cursor:pointer;transition:.2s}
+.cmd:hover{border-color:hsl(var(--h),100%,65%)}
+.cmd i{font-style:normal;font-size:11px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--glass)}
+.meta span b{color:var(--mut);font-weight:500;margin-right:6px}
+
+/* releases + plataformas */
+.rel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#07090c;font-size:14px;color:#c2c9d6}
+.rel.load{color:var(--mut);font-family:var(--mono);font-size:12px}
+.rel .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rel .tag{font-family:var(--mono);font-weight:700;color:#03130a;background:hsl(var(--h),100%,68%);padding:3px 10px;border-radius:8px;font-size:12px}
+.rel .d{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.rel pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--mut);max-height:150px;overflow:auto;margin-top:12px;line-height:1.6}
+.plats{display:flex;flex-wrap:wrap;gap:8px}
+.plat{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--glass);transition:.25s}
+.plat i{width:9px;height:9px;border-radius:3px;background:var(--pc);box-shadow:0 0 10px var(--pc)}
+.plat:hover{border-color:var(--pc);transform:translateY(-2px)}
+.dots{display:flex;align-items:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:3px;background:var(--pc)}
+.dots span{font-family:var(--mono);font-size:11px;color:var(--mut);margin-left:4px}
+.ver.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--a);margin-right:7px;box-shadow:0 0 8px var(--a)}
+
+/* palette */
+.pal{width:min(600px,100%);border:1px solid var(--line);border-radius:20px;background:#0a0c11;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.8);align-self:start;margin-top:14vh}
+.pal input{width:100%;padding:20px 24px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:500 16px var(--sans);outline:none}
+.pal ul{list-style:none;max-height:340px;overflow:auto;padding:8px}
+.pal li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-size:14px;cursor:pointer;color:#b9c1cf}
+.pal li small{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.pal li.sel{background:rgba(125,255,122,.1);color:var(--fg)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);opacity:0;z-index:120;font-family:var(--mono);font-size:13px;padding:12px 20px;border-radius:12px;background:var(--a);color:#03130a;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav a.l{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .term{transform:none}
+  .b1,.b2,.b3,.b4,.b5{grid-column:span 6}
+  .b1{flex-direction:column;align-items:flex-start}
+  .feat{grid-template-columns:1fr}
+  .kbtn kbd{display:none}
+  section{padding:80px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="glow" id="glow"></div>
+
+<nav>
+  <a href="#top" class="logo"><i></i><span id="navName">DEV</span></a>
+  <a class="l" href="#plugins">Plugins</a>
+  <a class="l" href="#sobre-mi">Sobre mí</a>
+  <a class="l" href="#contacto">Contacto</a>
+  <button class="kbtn" id="openPal" aria-label="Abrir buscador">Buscar <kbd>Ctrl K</kbd></button>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="voxel"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="pill rv"><b></b> Plugins para Paper &amp; Spigot</span>
+      <h1 class="rv">Plugins que hacen que tu servidor se <span class="g">sienta del futuro.</span></h1>
+      <p class="sub rv">Diseño y desarrollo plugins premium de Minecraft: rápidos, con menús GUI pulidos y configuración sencilla. Todo en un solo lugar.</p>
+      <div class="type rv" id="type"></div>
+      <div class="cta rv">
+        <a href="#plugins" class="btn p">Explorar plugins
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a id="ghMain" href="#" target="_blank" rel="noopener" class="btn s">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          Mi GitHub</a>
+      </div>
+    </div>
+    <div class="term rv" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>server · latest.log</span></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section id="plugins">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv">
+        <div class="eyebrow">// 01 · catálogo</div>
+        <h2>Mis plugins</h2>
+        <p class="lead">Haz clic en cualquiera para ver características, comandos y descargas.</p>
+      </div>
+      <div class="filters rv" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:44px">
+      <div class="eyebrow">// 02 · sobre mí</div>
+      <h2>Código limpio, experiencia premium.</h2>
+    </div>
+    <div class="bento">
+      <div class="bx b1 rv">
+        <img class="avatar" id="avatar" alt="Avatar" referrerpolicy="no-referrer">
+        <div>
+          <h4 id="aboutName">Desarrollador de plugins</h4>
+          <p id="aboutBio"></p>
+        </div>
+      </div>
+      <div class="bx b2 rv">
+        <h4>En números</h4>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="bx b3 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h4>GUI primero</h4><p>Menús intuitivos y personalizables desde YAML, pensados para que el jugador no necesite memorizar comandos.</p>
+      </div>
+      <div class="bx b4 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+        <h4>Rendimiento</h4><p>Almacenamiento con SQLite o MySQL y código pensado para no lastrar el TPS de tu servidor.</p>
+      </div>
+      <div class="bx b5 rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h4>Stack</h4>
+        <div class="stack" id="stack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div class="eyebrow">// 03 · contacto</div>
+      <h2>¿Quieres un plugin a medida para tu servidor?</h2>
+      <p class="lead" style="margin:0 auto">Cuéntame tu idea y la convertimos en realidad.</p>
+      <div class="cta" id="contactBtns" style="margin-top:34px"></div>
+      <div id="profiles" style="margin-top:34px"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="copy"></span>
+    <span>No afiliado con Mojang ni Microsoft.</span>
+  </div>
+</footer>
+
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="palOv"><div class="pal"><input id="palIn" placeholder="Busca un plugin o sección…" autocomplete="off"><ul id="palList"></ul></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   ✏️  CONFIGURACIÓN — edita solo esta parte
+   ═══════════════════════════════════════════ */
+const SITE = {
+  name: "Tu Nombre",              // aparece en el menú y el pie
+  github: "tu-usuario",           // tu usuario de GitHub
+  bio: "Desarrollo plugins premium para Minecraft (Paper/Spigot) con foco en experiencia de jugador, GUI configurables y rendimiento. Cada proyecto se compila con GitHub Actions y se entrega listo para usar.",
+  phrases: ["Plugins premium para Paper 1.21+","Menús GUI configurables en YAML","Java 21 · Maven · GitHub Actions","Hechos para servidores que quieren destacar"],
+  stack: ["Java 21","Paper API","Spigot","Maven","SQLite","MySQL","YAML","GitHub Actions"],
+  contact: { discord: "", email: "", github: true },  // discord: "https://discord.gg/xxxx" · email: "tu@correo.com"
+  /* Tus perfiles de vendedor/autor en cada tienda (salen en la sección Contacto). Deja "" las que no uses. */
+  profiles: {
+    spigot:     "",   // https://www.spigotmc.org/members/tu-usuario.12345/
+    modrinth:   "",   // https://modrinth.com/user/tu-usuario
+    hangar:     "",   // https://hangar.papermc.io/TuUsuario
+    builtbybit: "",   // https://builtbybit.com/members/tu-usuario.12345/
+    polymart:   "",   // https://polymart.org/user/tu-usuario.12345
+    curseforge: ""    // https://www.curseforge.com/members/tu-usuario
+  }
+};
+
+/* Para añadir un plugin nuevo: copia un bloque y cambia los datos. hue = color de la tarjeta (0-360).
+   · La versión y el botón "Descargar" se actualizan SOLOS con la última release de GitHub (campo github).
+   · links = páginas del plugin en otras plataformas (deja "" las que no uses): spigot, modrinth, hangar, builtbybit, polymart, curseforge. */
+const PLUGINS = [
+  { id:"sourcewarp", name:"SourceWarp", cat:"Teletransporte", status:"Disponible", version:"1.0.0", hue:150,
+    tagline:"Sistema premium de teletransporte todo en uno.",
+    desc:"Warps, tiendas de jugadores, homes, TPA, RTP, spawn y portales, todo con menús GUI definidos en YAML.",
+    features:["Warps y player warps / tiendas","Homes con GUI","TPA entre jugadores","Random teleport (RTP)","Spawn y portales","Menús 100% editables en YAML"],
+    commands:["/warp <nombre>","/home","/tpa <jugador>","/rtp","/spawn"],
+    tech:["Paper 1.21+","Java 21","YAML"], mc:"1.21+", java:"21", platform:"Paper",
+    github:"https://github.com/tu-usuario/SourceWarp", release:"https://github.com/tu-usuario/SourceWarp/releases",
+    links:{ spigot:"https://www.spigotmc.org/resources/TU-RECURSO", modrinth:"https://modrinth.com/plugin/sourcewarp", hangar:"", builtbybit:"", polymart:"", curseforge:"" } },
+
+  { id:"sourcetravel", name:"SourceTravel", cat:"Teletransporte", status:"Disponible", version:"1.0.0", hue:195,
+    tagline:"Viajes instantáneos con una experiencia GUI-first.",
+    desc:"Plugin de teletransportación premium para Spigot/Paper pensado para que todo se haga desde menús: warps, homes, RTP, portales y TPA.",
+    features:["Enfoque GUI-first","Warps y homes","RTP configurable","Portales","TPA con solicitudes","Compatible Spigot y Paper"],
+    commands:["/warps","/homes","/rtp","/tpa <jugador>"],
+    tech:["Spigot","Paper","GitHub Actions"], mc:"1.20+", java:"17+", platform:"Spigot / Paper",
+    github:"https://github.com/tu-usuario/SourceTravel", release:"https://github.com/tu-usuario/SourceTravel/releases",
+    links:{ spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" } },
+
+  { id:"economycore", name:"EconomyCore", cat:"Economía", status:"Disponible", version:"1.0.0", hue:45,
+    tagline:"El núcleo económico de tu servidor.",
+    desc:"Plugin de economía para Paper 1.21 con almacenamiento en SQLite o MySQL, pensado como base sólida para tiendas, trabajos y otros sistemas.",
+    features:["Almacenamiento SQLite o MySQL","Balance y pagos entre jugadores","Ranking de jugadores","Diseñado para Paper 1.21","Java 21","Compilación automática con Actions"],
+    commands:["/bal","/pay <jugador> <cantidad>","/baltop"],
+    tech:["Paper 1.21","Java 21","SQLite","MySQL"], mc:"1.21+", java:"21", platform:"Paper",
+    github:"https://github.com/tu-usuario/EconomyCore", release:"https://github.com/tu-usuario/EconomyCore/releases",
+    links:{ spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" } },
+
+  { id:"anticheatvolt", name:"AnticheatVolt", cat:"Seguridad", status:"En desarrollo", version:"Beta", hue:285,
+    tagline:"Anticheat propio para mantener el juego limpio.",
+    desc:"Sistema anticheat en desarrollo, creado desde cero para detectar ventajas ilegítimas sin castigar a los jugadores legítimos.",
+    features:["Detecciones por módulos","Alertas para el staff","Configuración flexible","Enfoque en pocos falsos positivos"],
+    commands:["/volt alerts","/volt reload"],
+    tech:["Paper","Java","YAML"], mc:"1.21+", java:"21", platform:"Paper",
+    github:"https://github.com/tu-usuario/AnticheatVolt", release:"",
+    links:{ spigot:"", modrinth:"", hangar:"", builtbybit:"", polymart:"", curseforge:"" } }
+];
+/* ═══════════════════════════════════════════ */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let io; // observador de scroll: declarado aquí porque renderCards() lo usa antes de definirse más abajo
+const statusColor = s => s==="Disponible" ? "#7dff7a" : s==="En desarrollo" ? "#ffd166" : "#8b93a3";
+const GH = `https://github.com/${SITE.github}`;
+const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* ── datos básicos ── */
+$('#navName').textContent = SITE.name.toUpperCase();
+$('#ghMain').href = GH;
+$('#aboutName').textContent = SITE.name;
+$('#aboutBio').textContent = SITE.bio;
+$('#copy').textContent = `© ${new Date().getFullYear()} ${SITE.name} · hecho con Java y mucho café`;
+const av = $('#avatar'); av.src = `https://github.com/${SITE.github}.png?size=240`; av.onerror = () => av.removeAttribute('src');
+$('#stack').innerHTML = SITE.stack.map(s=>`<span>${s}</span>`).join('');
+$('#marq').innerHTML = [...SITE.stack,"Minecraft","Plugins","Premium","Paper","Spigot"].concat([...SITE.stack,"Minecraft","Plugins","Premium","Paper","Spigot"]).map(s=>`<span>${s}</span>`).join('');
+
+/* stats */
+const cats = [...new Set(PLUGINS.map(p=>p.cat))];
+$('#stats').innerHTML = [
+  [PLUGINS.length,"plugins"],[PLUGINS.filter(p=>p.status==="Disponible").length,"disponibles"],[cats.length,"categorías"],[21,"Java"]
+].map(([n,l])=>`<div><div class="num" data-n="${n}">0</div><small>${l}</small></div>`).join('');
+
+/* contacto */
+const cb = [];
+if (SITE.contact.discord) cb.push(`<a class="btn p" target="_blank" rel="noopener" href="${SITE.contact.discord}">Discord</a>`);
+if (SITE.contact.email) cb.push(`<a class="btn p" href="mailto:${SITE.contact.email}">${SITE.contact.email}</a>`);
+if (SITE.contact.github) cb.push(`<a class="btn ${cb.length?'s':'p'}" target="_blank" rel="noopener" href="${GH}">GitHub</a>`);
+$('#contactBtns').innerHTML = cb.join('');
+
+/* ── plataformas y releases de GitHub ── */
+const PLATFORMS={
+  spigot:{n:"SpigotMC",c:"#ed8106"},
+  modrinth:{n:"Modrinth",c:"#1bd96a"},
+  hangar:{n:"Hangar",c:"#4f8cff"},
+  builtbybit:{n:"BuiltByBit",c:"#38bdf8"},
+  polymart:{n:"Polymart",c:"#e0457b"},
+  curseforge:{n:"CurseForge",c:"#f16436"}
+};
+const platLinks=p=>Object.entries(p.links||{}).filter(([k,v])=>v&&PLATFORMS[k]);
+const dotsHtml=p=>{const l=platLinks(p);return l.length?`<div class="dots">${l.map(([k])=>`<i style="--pc:${PLATFORMS[k].c}"></i>`).join('')}<span>${l.map(([k])=>PLATFORMS[k].n).join(' · ')}</span></div>`:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const fmtDate=s=>new Date(s).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
+const repoOf=p=>{const m=/github\.com\/([^\/]+)\/([^\/#?]+)/.exec(p.github||'');return m?{o:m[1],r:m[2].replace(/\.git$/,'')}:null};
+const REL_TTL=10*60*1000;
+let REL_FILE=null;
+const relFile=()=>REL_FILE||(REL_FILE=fetch('releases.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
+function shapeRel(tag,date,body,url,assets){
+  assets=(assets||[]).map(a=>({name:a.name,size:a.size,url:a.url,dl:a.dl||0}));
+  const main=assets.find(a=>/\.jar$/i.test(a.name))||assets.find(a=>/\.zip$/i.test(a.name))||null;
+  return {tag,date,body:body||'',url,main,dl:assets.reduce((s,a)=>s+a.dl,0)};
+}
+
+/* Lee la última release de cada plugin desde releases.json (lo genera GitHub Actions, sin límites de API).
+   Si ese archivo no existe todavía (o abres la página en local), consulta la API de GitHub como respaldo. */
+function loadRelease(p){
+  if(p._relP) return p._relP;
+  p._relP=(async()=>{
+    const rp=repoOf(p); if(!rp) return null;
+    const f=await relFile();
+    if(f){
+      const e=Object.entries(f).find(([k])=>k.toLowerCase()===rp.r.toLowerCase());
+      return e?shapeRel(e[1].tag,e[1].date,e[1].body,e[1].url,e[1].assets):null;
+    }
+    const key='rel:'+rp.o+'/'+rp.r; let cached=null;
+    try{cached=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+    if(cached&&Date.now()-cached.t<REL_TTL) return cached.d;
+    try{
+      const res=await fetch(`https://api.github.com/repos/${rp.o}/${rp.r}/releases/latest`,{headers:{Accept:'application/vnd.github+json'}});
+      let d=null;
+      if(res.status!==404){
+        if(!res.ok) throw new Error(res.status);
+        const j=await res.json();
+        const assets=(j.assets||[]).map(a=>({name:a.name,size:a.size,url:a.browser_download_url,dl:a.download_count||0}));
+        const main=assets.find(a=>/\.jar$/i.test(a.name))||assets.find(a=>/\.zip$/i.test(a.name))||null;
+        d={tag:j.tag_name,date:j.published_at,body:j.body||'',url:j.html_url,main,dl:assets.reduce((s,a)=>s+a.dl,0)};
+      }
+      try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch(e){}
+      return d;
+    }catch(e){ return cached?cached.d:null }
+  })();
+  return p._relP;
+}
+function applyRelease(p,r){
+  const el=$(`.card[data-id="${p.id}"] .ver`); if(!el||!r) return;
+  el.textContent=r.tag; el.classList.add('live'); el.title='Última release publicada en GitHub';
+}
+async function fillRelease(p){
+  const box=$('#rel'), dl=$('#dl'); if(!box) return;
+  const r=await loadRelease(p);
+  if($('#rel')!==box) return;
+  if(!r){box.className='rel load';box.textContent='Aún no hay releases publicadas en GitHub.';return}
+  box.className='rel';
+  const info=[fmtDate(r.date)];
+  if(r.main) info.push(esc(r.main.name),fmtSize(r.main.size));
+  if(r.dl) info.push(r.dl+' descargas');
+  box.innerHTML=`<div class="top"><span class="tag">${esc(r.tag)}</span><span class="d">${info.join(' · ')}</span></div>`+(r.body.trim()?`<pre>${esc(r.body.trim().slice(0,900))}</pre>`:'');
+  dl.href=r.main?r.main.url:(r.url||dl.href);
+  dl.removeAttribute('target');
+  dl.innerHTML='Descargar '+esc(r.tag)+(r.main?' (.'+esc(r.main.name.split('.').pop())+')':'');
+}
+
+/* perfiles en las tiendas (sección Contacto) */
+(function(){
+  const pr=Object.entries(SITE.profiles||{}).filter(([k,v])=>v&&PLATFORMS[k]);
+  if(!pr.length) return;
+  $('#profiles').innerHTML=`<div class="eyebrow" style="margin-bottom:16px">Encuéntrame también en</div><div class="plats" style="justify-content:center">${pr.map(([k,u])=>`<a class="plat" style="--pc:${PLATFORMS[k].c}" target="_blank" rel="noopener" href="${u}"><i></i>${PLATFORMS[k].n}</a>`).join('')}</div>`;
+})();
+
+/* ── tarjetas ── */
+const grid = $('#grid');
+function renderCards(){
+  grid.innerHTML = PLUGINS.map(p=>`
+  <article class="card rv" data-cat="${p.cat}" data-id="${p.id}" style="--h:${p.hue}" tabindex="0">
+    <div class="in">
+      <div class="cover" style="--s:${statusColor(p.status)}"><em>${p.status}</em><b>${p.name.replace(/^Source/,'').charAt(0)||p.name[0]}</b></div>
+      <div><h3>${p.name}</h3></div>
+      <p>${p.tagline}</p>
+      <div class="tags">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
+      ${dotsHtml(p)}
+      <div class="foot"><span class="ver">v${p.version.replace(/^v/,'')}</span><span class="go">Ver detalles ${ARROW}</span></div>
+    </div>
+  </article>`).join('') +
+  `<a class="add rv" href="${GH}?tab=repositories" target="_blank" rel="noopener"><b>+</b><span>Más plugins en camino</span><code>PLUGINS.push({ … })</code></a>` +
+  `<div class="empty" id="empty" style="display:none">No hay plugins en esta categoría todavía.</div>`;
+  $$('.card',grid).forEach(c=>{
+    c.addEventListener('click',()=>openPlugin(c.dataset.id));
+    c.addEventListener('keydown',e=>{if(e.key==='Enter')openPlugin(c.dataset.id)});
+    c.addEventListener('mousemove',e=>{
+      const r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+      c.style.setProperty('--x',x+'px'); c.style.setProperty('--y',y+'px');
+      if(!reduce && innerWidth>900){ const rx=((y/r.height)-.5)*-7, ry=((x/r.width)-.5)*7; c.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`; }
+    });
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+  observe();
+}
+renderCards();
+
+/* versión más reciente de cada plugin, directo desde GitHub */
+PLUGINS.forEach(p=>loadRelease(p).then(r=>applyRelease(p,r)));
+
+/* filtros */
+const filters = $('#filters');
+filters.innerHTML = ['Todos',...cats].map((c,i)=>`<button class="chip ${i?'':'on'}" data-f="${c}">${c}</button>`).join('');
+filters.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  $$('.chip',filters).forEach(x=>x.classList.toggle('on',x===b));
+  let n=0;
+  $$('.card',grid).forEach(c=>{const ok=b.dataset.f==='Todos'||c.dataset.cat===b.dataset.f; c.classList.toggle('hide',!ok); if(ok)n++;});
+  $('#empty').style.display = n?'none':'block';
+});
+
+/* ── modal ── */
+const ov=$('#ov'), modal=$('#modal');
+function openPlugin(id){
+  const p=PLUGINS.find(x=>x.id===id); if(!p) return;
+  modal.style.setProperty('--h',p.hue);
+  modal.innerHTML=`
+    <div class="mh"><button class="x" aria-label="Cerrar" id="mx">✕</button>
+      <div class="eyebrow" style="color:hsl(${p.hue},100%,70%)">${p.cat} · ${p.status}</div>
+      <h3>${p.name}</h3><p>${p.desc}</p></div>
+    <div class="mb">
+      <div class="meta"><span><b>Versión</b>${p.version}</span><span><b>Minecraft</b>${p.mc}</span><span><b>Java</b>${p.java}</span><span><b>Plataforma</b>${p.platform}</span></div>
+      <div><h5>Características</h5><ul class="feat">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+      <div><h5>Comandos <span style="color:var(--mut);text-transform:none;letter-spacing:0">(clic para copiar)</span></h5>
+        ${p.commands.map(c=>`<div class="cmd" data-c="${c}"><span>${c}</span><i>copiar</i></div>`).join('')}</div>
+      <div><h5>Última versión</h5><div class="rel load" id="rel">Buscando la última release en GitHub…</div></div>
+      ${platLinks(p).length?`<div><h5>También disponible en</h5><div class="plats">${platLinks(p).map(([k,u])=>`<a class="plat" style="--pc:${PLATFORMS[k].c}" target="_blank" rel="noopener" href="${u}"><i></i>${PLATFORMS[k].n}</a>`).join('')}</div></div>`:''}
+      <div class="cta" style="margin:0">
+        <a class="btn s" target="_blank" rel="noopener" href="${p.github}">Código en GitHub</a>
+        <a class="btn p" id="dl" target="_blank" rel="noopener" href="${p.release||p.github+'/releases'}">Descargar</a>
+      </div>
+    </div>`;
+  ov.classList.add('open'); document.body.style.overflow='hidden';
+  fillRelease(p);
+  $('#mx').onclick=closeAll;
+  $$('.cmd',modal).forEach(el=>el.onclick=()=>{navigator.clipboard?.writeText(el.dataset.c.split(' ')[0]); toast('Copiado: '+el.dataset.c.split(' ')[0]);});
+}
+ov.addEventListener('click',e=>{if(e.target===ov)closeAll()});
+
+/* ── paleta de comandos ── */
+const palOv=$('#palOv'), palIn=$('#palIn'), palList=$('#palList');
+const ACTIONS=[
+  {t:'Ir a Inicio',k:'sección',f:()=>location.hash='#top'},
+  {t:'Ir a Plugins',k:'sección',f:()=>location.hash='#plugins'},
+  {t:'Ir a Sobre mí',k:'sección',f:()=>location.hash='#sobre-mi'},
+  {t:'Ir a Contacto',k:'sección',f:()=>location.hash='#contacto'},
+  {t:'Abrir mi GitHub',k:'enlace',f:()=>window.open(GH,'_blank')},
+  ...Object.entries(SITE.profiles||{}).filter(([k,v])=>v&&PLATFORMS[k]).map(([k,u])=>({t:'Mi perfil en '+PLATFORMS[k].n,k:'enlace',f:()=>window.open(u,'_blank')})),
+  ...PLUGINS.map(p=>({t:p.name,k:p.cat,f:()=>openPlugin(p.id)}))
+];
+let sel=0, shown=[];
+function drawPal(){
+  const q=palIn.value.toLowerCase().trim();
+  shown=ACTIONS.filter(a=>(a.t+a.k).toLowerCase().includes(q)); sel=Math.min(sel,Math.max(shown.length-1,0));
+  palList.innerHTML=shown.length?shown.map((a,i)=>`<li class="${i===sel?'sel':''}" data-i="${i}"><span>${a.t}</span><small>${a.k}</small></li>`).join(''):'<li style="cursor:default">Sin resultados</li>';
+}
+function openPal(){closeAll();palOv.classList.add('open');palIn.value='';sel=0;drawPal();setTimeout(()=>palIn.focus(),30)}
+function run(i){const a=shown[i]; if(!a)return; closeAll(); setTimeout(a.f,60)}
+$('#openPal').onclick=openPal;
+palIn.addEventListener('input',()=>{sel=0;drawPal()});
+palList.addEventListener('click',e=>{const li=e.target.closest('li[data-i]'); if(li)run(+li.dataset.i)});
+palOv.addEventListener('click',e=>{if(e.target===palOv)closeAll()});
+palIn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%shown.length;drawPal()}
+  if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+shown.length)%shown.length;drawPal()}
+  if(e.key==='Enter')run(sel);
+});
+function closeAll(){ov.classList.remove('open');palOv.classList.remove('open');document.body.style.overflow=''}
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}
+  if(e.key==='Escape')closeAll();
+});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ── reveal + contadores ── */
+function observe(){
+  io = io || new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting) return; en.target.classList.add('in'); io.unobserve(en.target);
+    $$('.num',en.target).forEach(countUp);
+  }),{threshold:.12});
+  $$('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms'; io.observe(el)});
+}
+function countUp(el){
+  const n=+el.dataset.n; if(reduce){el.textContent=n;return}
+  let s=null; const d=1200;
+  (function step(t){s=s||t; const k=Math.min((t-s)/d,1); el.textContent=Math.round(n*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(step)})(performance.now());
+}
+observe();
+
+/* nav activo */
+const links=$$('nav a.l');
+new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)) }),{rootMargin:'-45% 0px -50% 0px'})
+  .observe($('#plugins')) ;
+['plugins','sobre-mi','contacto'].forEach(id=>new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id)) }),{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id)));
+
+/* ── glow del cursor ── */
+const glow=$('#glow'); let gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function g(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;glow.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(g)})();
+
+/* ── typing ── */
+(function typing(){
+  const el=$('#type'); if(reduce){el.textContent=SITE.phrases[0];return}
+  let pi=0,ci=0,del=false;
+  (function tick(){
+    const ph=SITE.phrases[pi]; el.textContent=ph.slice(0,ci);
+    if(!del&&ci===ph.length){del=true;return setTimeout(tick,1700)}
+    if(del&&ci===0){del=false;pi=(pi+1)%SITE.phrases.length}
+    ci+=del?-1:1; setTimeout(tick,del?22:48);
+  })();
+})();
+
+/* ── consola de servidor ── */
+(function term(){
+  const pre=$('#term'); const lines=[];
+  lines.push(`<span class="t">[00:00:01]</span> <span class="i">[Server/INFO]</span>: Starting minecraft server version 1.21`);
+  lines.push(`<span class="t">[00:00:02]</span> <span class="i">[Server/INFO]</span>: Loading ${PLUGINS.length} plugins`);
+  PLUGINS.forEach((p,i)=>{
+    const t='[00:00:0'+(3+i)+']';
+    lines.push(`<span class="t">${t}</span> <span class="i">[Server/INFO]</span>: [${p.name}] Enabling ${p.name} v${p.version.replace(/^v/,'')}`);
+    lines.push(`<span class="t">${t}</span> <span class="${p.status==='Disponible'?'ok':'w'}">[${p.name}]</span> ${p.status==='Disponible'?'Listo ✔':'Modo desarrollo ⚠'}`);
+  });
+  lines.push(`<span class="t">[00:00:09]</span> <span class="i">[Server/INFO]</span>: <span class="ok">Done (0.42s)!</span> Para ayuda, escribe "help"`);
+  if(reduce){pre.innerHTML=lines.join('\n');return}
+  let n=0;
+  (function add(){
+    pre.innerHTML=lines.slice(0,n+1).join('\n')+'<span class="ok"> ▍</span>';
+    pre.scrollTop=pre.scrollHeight; n++;
+    if(n<lines.length) setTimeout(add,520); else setTimeout(()=>{n=0;add()},5000);
+  })();
+})();
+
+/* ── campo de vóxeles isométrico ── */
+(function voxel(){
+  const cv=$('#voxel'), ctx=cv.getContext('2d'); let W,H,dpr,mx=-999,my=-999,vis=true;
+  const N=24;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size(); addEventListener('resize',size);
+  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    const tw=W<700?46:64, th=tw/2, ox=W*(W<900?.5:.64), oy=H*.16;
+    for(let i=0;i<N;i++){
+      for(let j=0;j<N;j++){
+        const sx=ox+(i-j)*tw/2, sy=oy+(i+j)*th/2;
+        const d=Math.hypot(sx-mx,sy-my), bump=Math.max(0,1-d/230); 
+        const h=26+(Math.sin(i*.42+t*.0012)+Math.cos(j*.5-t*.001)+Math.sin((i+j)*.28+t*.0009))*11+bump*bump*70;
+        const hue=148+Math.min(h,110)*1.05, l=34+h*.22;
+        const w=tw/2*.94, q=th/2*.94, y=sy-h;
+        ctx.fillStyle=`hsl(${hue} 85% ${l+14}%)`;
+        ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx-w,y);ctx.fill();
+        ctx.fillStyle=`hsl(${hue} 75% ${l*.58}%)`;
+        ctx.beginPath();ctx.moveTo(sx-w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.fill();
+        ctx.fillStyle=`hsl(${hue} 70% ${l*.38}%)`;
+        ctx.beginPath();ctx.moveTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx+w,sy);ctx.fill();
+      }
+    }
+  }
+  if(reduce){draw(0);return}
+  (function loop(t){ if(vis&&!document.hidden) draw(t); requestAnimationFrame(loop) })(0);
+})();
+</script>
+</body>
+</html>
