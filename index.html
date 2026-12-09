@@ -287,7 +287,7 @@ h1 .g{background:linear-gradient(100deg,#fff 0%,#dce1e7 35%,#929ba7 62%,#fff 82%
 /* Arcoíris Mine Source: mismos reflejos y degradados del diseño original,
    adaptados a la paleta cromática del voxel y sin el verde lima. */
 :root{
-  --rainbow:linear-gradient(105deg,#8bdcff 0%,#a99bff 24%,#e5a0e8 48%,#ffb4a1 68%,#ffe0a3 84%,#8bdcff 100%);
+  --rainbow:linear-gradient(110deg,#62c8ff 0%,#788cff 48%,#ad83ff 100%);
 }
 .glow{
   background:radial-gradient(circle,
@@ -340,6 +340,21 @@ h1 .g{
   background:var(--rainbow);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+
+
+/* Identidad cromática: azul eléctrico y violeta del icono Mine Source. */
+.btn.p{
+  background:linear-gradient(115deg,#62c8ff 0%,#788cff 52%,#ad83ff 100%);
+  color:#080b14;
+  box-shadow:0 10px 38px rgba(98,200,255,.24),0 0 30px rgba(120,140,255,.18),0 0 42px rgba(173,131,255,.10);
+}
+.btn.p:hover{
+  box-shadow:0 16px 48px rgba(98,200,255,.32),0 0 38px rgba(120,140,255,.26),0 0 48px rgba(173,131,255,.18);
+}
+.btn.s{border-color:rgba(120,140,255,.24);background:linear-gradient(110deg,rgba(98,200,255,.055),rgba(120,140,255,.075),rgba(173,131,255,.055))}
+.btn.s:hover{border-color:rgba(145,160,255,.58);box-shadow:0 0 24px rgba(120,140,255,.14)}
+#plugins .eyebrow,#sobre-mi .eyebrow,#contacto .eyebrow{color:#9d9cff;text-shadow:0 0 16px rgba(120,140,255,.28)}
+.pill{border-color:rgba(120,160,255,.34)}
 
 </style>
 </head>
