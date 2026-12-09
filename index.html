@@ -458,9 +458,9 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
   color:rgba(235,240,246,.88) !important;
   filter:drop-shadow(0 5px 18px rgba(255,255,255,.18)) !important;
 }
-#plugins .cover b.plugin-icon{top:50%;right:18px;bottom:auto;left:auto;width:88px;height:88px;display:grid;place-items:center;font-size:inherit;line-height:1;transform:translateY(-50%);filter:drop-shadow(0 0 12px currentColor) drop-shadow(0 5px 22px currentColor)}
-#plugins .cover b.plugin-icon svg{width:82px;height:82px;fill:none;stroke:currentColor;stroke-width:1.12;stroke-linecap:round;stroke-linejoin:round;opacity:1}
-.card:hover .cover b.plugin-icon{transform:translateY(calc(-50% - 4px)) scale(1.04)}
+#plugins .cover b.plugin-icon{top:50%;right:22px;bottom:auto;left:auto;width:72px;height:72px;display:grid;place-items:center;font-size:inherit;line-height:1;transform:translateY(-50%)}
+#plugins .cover b.plugin-icon svg{width:68px;height:68px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.card:hover .cover b.plugin-icon{transform:translateY(calc(-50% - 4px))}
 #plugins .cover em{z-index:3}
 
 </style>
@@ -673,16 +673,16 @@ const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 
 const pluginIcon = id => {
   const icons = {
-    "source-core": '<svg viewBox="0 0 24 24"><path d="m12 2.4 8.1 4.5v9.2L12 20.6l-8.1-4.5V6.9L12 2.4Z"/><path d="m3.9 6.9 8.1 4.6 8.1-4.6M12 11.5v9.1M8 4.6l8 4.5M8 13.8l4 2.3 4-2.3"/></svg>',
-    "source-chat": '<svg viewBox="0 0 24 24"><path d="M4 5.8A3.3 3.3 0 0 1 7.3 2.5h9.4A3.3 3.3 0 0 1 20 5.8v6.8a3.3 3.3 0 0 1-3.3 3.3H11l-5.8 4.3v-5.1A3.2 3.2 0 0 1 4 12.6V5.8Z"/><path d="M8 7.5h8M8 10.7h5.2M15.8 18.1l2.2 1.6"/></svg>',
-    "source-economy": '<svg viewBox="0 0 24 24"><ellipse cx="11" cy="5.2" rx="7.2" ry="2.7"/><path d="M3.8 5.2v4.1c0 1.5 3.2 2.7 7.2 2.7 1.1 0 2.2-.1 3.1-.3M3.8 9.3v4.2c0 1.5 3.2 2.7 7.2 2.7.8 0 1.6-.1 2.3-.2M3.8 13.5v3.1c0 1.5 3.2 2.7 7.2 2.7 1.2 0 2.3-.1 3.3-.4M16.8 10.2v9.3M13.7 13.3h6.2M13.7 16.4h6.2"/></svg>',
-    "source-warp": '<svg viewBox="0 0 24 24"><path d="M6.5 21V5.2A2.7 2.7 0 0 1 9.2 2.5h5.6a2.7 2.7 0 0 1 2.7 2.7V21"/><path d="M4 21h16M9.2 21V9.1a2.8 2.8 0 0 1 5.6 0V21M12 4.7v1.5M12 11.3v1.2M19.2 5.1l1.7-1.7M19.5 9h2"/></svg>',
-    "source-admin": '<svg viewBox="0 0 24 24"><path d="m12 2.2 8 3v5.9c0 5.1-3.3 8.9-8 10.9-4.7-2-8-5.8-8-10.9V5.2l8-3Z"/><path d="m8 12.1 2.5 2.5 5.7-6M12 5.7v2M6.8 7.1l1.5.6"/></svg>',
-    "source-cosmetics": '<svg viewBox="0 0 24 24"><path d="m12 2 1.7 6.1L20 10l-6.3 1.9L12 18l-1.7-6.1L4 10l6.3-1.9L12 2Z"/><path d="m19 14.7.9 2.2 2.1.9-2.1.9-.9 2.3-.9-2.3-2.1-.9 2.1-.9.9-2.2ZM5 2.3l.7 1.8 1.8.7-1.8.7L5 7.3l-.7-1.8-1.8-.7 1.8-.7L5 2.3Z"/></svg>',
-    "source-games": '<svg viewBox="0 0 24 24"><path d="M6 5.2h12A3.8 3.8 0 0 1 21.8 9v6a3.8 3.8 0 0 1-3.8 3.8h-1.4l-2.4-2.4H9.8l-2.4 2.4H6A3.8 3.8 0 0 1 2.2 15V9A3.8 3.8 0 0 1 6 5.2Z"/><path d="M7.3 8.8v5.1M4.8 11.35h5M15.7 9.5h.1M18.3 12.8h.1"/></svg>',
-    "source-fishing": '<svg viewBox="0 0 24 24"><path d="M2.2 12c2.8-3.7 6-5.5 9.8-5.5s7 1.8 9.8 5.5c-2.8 3.7-6 5.5-9.8 5.5S5 15.7 2.2 12Z"/><path d="m2.2 12-1.1-3.2v6.4L2.2 12ZM12 6.5v11M16.1 9.2l2.5 2.8-2.5 2.8M5.2 8.7l1.1 1.1M5.2 15.3l1.1-1.1"/></svg>',
-    "source-treasure": '<svg viewBox="0 0 24 24"><path d="M3 9.5h18V20H3V9.5Z"/><path d="M2.5 9.5V8A2.5 2.5 0 0 1 5 5.5h14A2.5 2.5 0 0 1 21.5 8v1.5M3 9.5c0-3.1 3.2-5.2 9-5.2s9 2.1 9 5.2M7 9.5v10.3M17 9.5v10.3M12 10v10M10 13h4v3h-4zM8 5.5 9.5 3h5L16 5.5"/></svg>',
-    "source-anticheatvolt": '<svg viewBox="0 0 24 24"><path d="m12 2 8.1 3v6c0 5.1-3.4 9-8.1 11-4.7-2-8.1-5.9-8.1-11V5L12 2Z"/><path d="m13.5 5.8-4 6h3l-1.1 5.8 4.2-7h-3.1l1-4.8Z"/></svg>'
+    "source-core": '<svg viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/><path d="m4.3 6.7 7.7 4.4 7.7-4.4M12 11.1V20M8 4.2l8 4.5"/></svg>',
+    "source-chat": '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4.2A2.5 2.5 0 0 1 4 12.5v-7Z"/><path d="M8 8h8M8 11h5"/></svg>',
+    "source-economy": '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 11v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></svg>',
+    "source-warp": '<svg viewBox="0 0 24 24"><path d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v14a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5Z"/><path d="M9 18V9a3 3 0 0 1 6 0v9M9 18h6M12 6v1"/></svg>',
+    "source-admin": '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 8.8-8 11-4.6-2.2-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>',
+    "source-cosmetics": '<svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></svg>',
+    "source-games": '<svg viewBox="0 0 24 24"><path d="M4.5 5.5h15A2.5 2.5 0 0 1 22 8v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 16V8a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M7.5 9v6m-3-3h6M15.5 9.5h.01M18.5 13.5h.01"/></svg>',
+    "source-fishing": '<svg viewBox="0 0 24 24"><path d="M2.5 12c2.6-3.4 5.8-5.1 9.5-5.1 3.8 0 6.8 1.7 9.5 5.1-2.7 3.4-5.7 5.1-9.5 5.1-3.7 0-6.9-1.7-9.5-5.1Z"/><path d="m2.5 12-2-3v6l2-3ZM12 7v10M16 9.5l2 2.5-2 2.5"/></svg>',
+    "source-treasure": '<svg viewBox="0 0 24 24"><path d="M3 10h18v10H3z"/><path d="M2.5 10V8.5A2.5 2.5 0 0 1 5 6h14a2.5 2.5 0 0 1 2.5 2.5V10M3 10c0-3.2 3.2-5.5 9-5.5s9 2.3 9 5.5M12 10v10M10 13h4v3h-4z"/></svg>',
+    "source-anticheatvolt": '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 8.8-8 11-4.6-2.2-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5M12 5v2"/></svg>'
   };
   return icons[id] || '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>';
 };
