@@ -458,6 +458,9 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
   color:rgba(235,240,246,.88) !important;
   filter:drop-shadow(0 5px 18px rgba(255,255,255,.18)) !important;
 }
+#plugins .cover b.plugin-icon{inset:0;display:grid;place-items:center;right:auto;bottom:auto;font-size:inherit;line-height:1;transform:none}
+#plugins .cover b.plugin-icon svg{width:76px;height:76px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.card:hover .cover b.plugin-icon{transform:translateY(-4px)}
 #plugins .cover em{z-index:3}
 
 </style>
@@ -668,6 +671,22 @@ const statusColor = s => s==="Disponible" ? "#65e6a1" : s==="En desarrollo" ? "#
 const GH = `https://github.com/${SITE.github}`;
 const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
+const pluginIcon = id => {
+  const icons = {
+    "source-core": '<svg viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/><path d="m4.3 6.7 7.7 4.4 7.7-4.4M12 11.1V20M8 4.2l8 4.5"/></svg>',
+    "source-chat": '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4.2A2.5 2.5 0 0 1 4 12.5v-7Z"/><path d="M8 8h8M8 11h5"/></svg>',
+    "source-economy": '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 11v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5M12 8v6m2-4.5c-.5-.5-1.2-.7-2-.7-1.1 0-2 .5-2 1.3s.9 1.2 2 1.4 2 .6 2 1.4-.9 1.3-2 1.3c-.8 0-1.5-.2-2-.7"/></svg>',
+    "source-warp": '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 4v16M15 4v16M5 9h14M5 15h14"/><path d="m10 12 2-2 2 2-2 2-2-2Z"/></svg>',
+    "source-admin": '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 8.8-8 11-4.6-2.2-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>',
+    "source-cosmetics": '<svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></svg>',
+    "source-games": '<svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1 3.2a2 2 0 0 1-3.2 1l-2.1-1.7h-5l-2.1 1.7a2 2 0 0 1-3.2-1l-1-3.2A4 4 0 0 1 7 8Z"/><path d="M8 11v4m-2-2h4m6-1h.01M17 14h.01"/></svg>',
+    "source-fishing": '<svg viewBox="0 0 24 24"><path d="M3 12c3.2-4.4 8.4-6.1 13-4.5 2.1.7 3.8 2.2 5 4.5-1.2 2.3-2.9 3.8-5 4.5C11.4 18.1 6.2 16.4 3 12Z"/><path d="m3 12-2-3v6l2-3ZM16 10.5h.01M8 12h.01M21 12h2"/><path d="M12 7.2c0-2.2 1.2-3.7 3-4.2"/></svg>',
+    "source-treasure": '<svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 6h20v4H2z"/><path d="M12 6v14M9 6c-2.5 0-3.5-1.2-3.5-2.5S6.5 1 8 2c1.8 1.1 4 4 4 4Zm6 0c2.5 0 3.5-1.2 3.5-2.5S17.5 1 16 2c-1.8 1.1-4 4-4 4Z"/><path d="M10 13h4v3h-4z"/></svg>',
+    "source-anticheatvolt": '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 8.8-8 11-4.6-2.2-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5M12 5v2"/></svg>'
+  };
+  return icons[id] || '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>';
+};
+
 /* ── datos básicos ── */
 $('#navName').textContent = SITE.name.toUpperCase();
 $('#ghMain').href = GH;
@@ -795,7 +814,7 @@ function renderCards(){
   grid.innerHTML = PLUGINS.map(p=>`
   <article class="card rv" data-cat="${p.cat}" data-id="${p.id}" style="--h:${p.hue}" tabindex="0">
     <div class="in">
-      <div class="cover" style="--s:${statusColor(p.status)}"><em>${p.status}</em><b>${p.name.replace(/^Source/,'').charAt(0)||p.name[0]}</b></div>
+      <div class="cover" style="--s:${statusColor(p.status)}"><em>${p.status}</em><b class="plugin-icon" aria-hidden="true">${pluginIcon(p.id)}</b></div>
       <div><h3>${p.name}</h3></div>
       <p>${p.tagline}</p>
       <div class="tags">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
