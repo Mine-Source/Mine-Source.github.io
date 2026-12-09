@@ -97,9 +97,19 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,52px);let
 .lead{color:var(--mut);max-width:560px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-family:var(--mono);font-size:12px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);transition:.25s;background:var(--glass)}
-.chip:hover{color:var(--fg)}
-.chip.on{color:#101010;background:var(--a);border-color:var(--a);box-shadow:0 0 24px rgba(245,245,245,.35)}
+.chip{--chip-h:210;font-family:var(--mono);font-size:12px;padding:9px 16px;border:1px solid hsla(var(--chip-h),55%,68%,.2);border-radius:999px;color:hsl(var(--chip-h),48%,76%);transition:.25s;background:hsla(var(--chip-h),55%,48%,.055)}
+.chip[data-f="Todos"]{--chip-h:215}
+.chip[data-f="Utilidades"]{--chip-h:195}
+.chip[data-f="Chat"]{--chip-h:185}
+.chip[data-f="Economía"]{--chip-h:145}
+.chip[data-f="Teletransporte"]{--chip-h:165}
+.chip[data-f="Administración"]{--chip-h:32}
+.chip[data-f="Cosméticos"]{--chip-h:285}
+.chip[data-f="Minijuegos"]{--chip-h:45}
+.chip[data-f="Gameplay"]{--chip-h:220}
+.chip[data-f="Seguridad"]{--chip-h:255}
+.chip:hover{background:hsla(var(--chip-h),60%,55%,.12);border-color:hsla(var(--chip-h),60%,70%,.38);color:hsl(var(--chip-h),75%,88%)}
+.chip.on{color:hsl(var(--chip-h),85%,91%);background:hsla(var(--chip-h),65%,55%,.19);border-color:hsla(var(--chip-h),70%,72%,.48);box-shadow:0 0 18px hsla(var(--chip-h),70%,58%,.13)}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
