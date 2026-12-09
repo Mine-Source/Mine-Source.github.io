@@ -1,0 +1,83 @@
+name: Publicar portafolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [plugin-release]
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar sitio y catálogo de releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+          repos=(
+            Source-Core Source-Chat Source-Economy Source-Warp Source-Admin
+            Source-Cosmetics Source-Games Source-Fishing Source-Treasure
+            Source-AnticheatVolt
+          )
+          echo '{}' > _site/releases.json
+          for repo in "${repos[@]}"; do
+            echo "Consultando Mine-Source/$repo"
+            if gh api "repos/Mine-Source/$repo/releases/latest" > /tmp/release.json 2>/dev/null; then
+              jq --arg key "$repo" --slurpfile rel /tmp/release.json '
+                . + {($key): {
+                  tag: $rel[0].tag_name,
+                  date: $rel[0].published_at,
+                  body: ($rel[0].body // ""),
+                  url: $rel[0].html_url,
+                  assets: [($rel[0].assets // [])[] | {
+                    name: .name, size: .size,
+                    url: .browser_download_url,
+                    dl: (.download_count // 0)
+                  }]
+                }}
+              ' _site/releases.json > /tmp/releases.json
+              mv /tmp/releases.json _site/releases.json
+            else
+              echo "Sin release publicada: $repo"
+            fi
+          done
+          echo "Catálogo generado:"
+          cat _site/releases.json
+          ls -la _site
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
