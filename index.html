@@ -228,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <nav>
   <a href="#top" class="logo"><i></i><span id="navName">DEV</span></a>
   <a class="l" href="#plugins">Plugins</a>
-  <a class="l" href="#sobre-mi">Sobre mí</a>
+  <a class="l" href="#sobre-mi">El ecosistema</a>
   <a class="l" href="#contacto">Contacto</a>
   <button class="kbtn" id="openPal" aria-label="Abrir buscador">Buscar <kbd>Ctrl K</kbd></button>
 </nav>
@@ -263,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="head">
       <div class="rv">
         <div class="eyebrow">// 01 · catálogo</div>
-        <h2>Mis plugins</h2>
+        <h2>Nuestros plugins</h2>
         <p class="lead">Haz clic en cualquiera para ver características, comandos y descargas.</p>
       </div>
       <div class="filters rv" id="filters"></div>
@@ -275,14 +275,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="sobre-mi">
   <div class="wrap">
     <div class="rv" style="margin-bottom:44px">
-      <div class="eyebrow">// 02 · sobre mí</div>
-      <h2>Código limpio, experiencia premium.</h2>
+      <div class="eyebrow">// 02 · filosofía</div>
+      <h2>Un ecosistema. Diez proyectos. Una visión.</h2>
     </div>
     <div class="bento">
       <div class="bx b1 rv">
         <img class="avatar" id="avatar" alt="Avatar" referrerpolicy="no-referrer">
         <div>
-          <h4 id="aboutName">Desarrollador de plugins</h4>
+          <h4 id="aboutName">Ecosistema de desarrollo</h4>
           <p id="aboutBio"></p>
         </div>
       </div>
@@ -296,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div>
       <div class="bx b4 rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
-        <h4>Rendimiento</h4><p>Almacenamiento con SQLite o MySQL y código pensado para no lastrar el TPS de tu servidor.</p>
+        <h4>Rendimiento</h4><p>Persistencia local con SQLite, módulos independientes y atención al impacto en el rendimiento del servidor.</p>
       </div>
       <div class="bx b5 rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
@@ -310,9 +310,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="contacto">
   <div class="wrap">
     <div class="cbox rv">
-      <div class="eyebrow">// 03 · contacto</div>
-      <h2>¿Quieres un plugin a medida para tu servidor?</h2>
-      <p class="lead" style="margin:0 auto">Cuéntame tu idea y la convertimos en realidad.</p>
+      <div class="eyebrow">// 03 · comunidad</div>
+      <h2>Construyamos mejores servidores Minecraft.</h2>
+      <p class="lead" style="margin:0 auto">Explora los repositorios, consulta las versiones y descubre las herramientas de Mine Source.</p>
       <div class="cta" id="contactBtns" style="margin-top:34px"></div>
       <div id="profiles" style="margin-top:34px"></div>
     </div>
@@ -616,7 +616,7 @@ const palOv=$('#palOv'), palIn=$('#palIn'), palList=$('#palList');
 const ACTIONS=[
   {t:'Ir a Inicio',k:'sección',f:()=>location.hash='#top'},
   {t:'Ir a Plugins',k:'sección',f:()=>location.hash='#plugins'},
-  {t:'Ir a Sobre mí',k:'sección',f:()=>location.hash='#sobre-mi'},
+  {t:'Ir a El ecosistema',k:'sección',f:()=>location.hash='#sobre-mi'},
   {t:'Ir a Contacto',k:'sección',f:()=>location.hash='#contacto'},
   {t:'Abrir mi GitHub',k:'enlace',f:()=>window.open(GH,'_blank')},
   ...Object.entries(SITE.profiles||{}).filter(([k,v])=>v&&PLATFORMS[k]).map(([k,u])=>({t:'Mi perfil en '+PLATFORMS[k].n,k:'enlace',f:()=>window.open(u,'_blank')})),
