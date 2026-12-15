@@ -16,7 +16,7 @@
   if(!low){
     const a=document.createElement('link');a.rel='preconnect';a.href='https://fonts.googleapis.com';document.head.appendChild(a);
     const b=document.createElement('link');b.rel='preconnect';b.href='https://fonts.gstatic.com';b.crossOrigin='anonymous';document.head.appendChild(b);
-    const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap';document.head.appendChild(f);
+    const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=optional';document.head.appendChild(f);
   }
 })();
 </script>
@@ -26,7 +26,7 @@
   --a:#f5f5f5; --b:#bdbdbd; --c:#777777;
   --glass:rgba(255,255,255,.035);
   --r:22px;
-  --display:'Unbounded',system-ui,sans-serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --display:'Unbounded',Inter,system-ui,sans-serif; --sans:Inter,system-ui,sans-serif; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -772,11 +772,83 @@ html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
   .mb{padding:18px}
 }
 
+
+/* Auditoría visual/performance: una sola dirección de arte, menos capas y fallbacks sólidos. */
+:root{
+  --bg:#07090d;--bg2:#0d1118;--fg:#f2f5f9;--mut:#a3adbc;--line:rgba(220,230,245,.12);
+  --a:#f4f6fa;--b:#c5ceda;--c:#8e9aaa;--glass:rgba(220,230,245,.045);
+}
+body{background:radial-gradient(ellipse at 50% -12%,#151b26 0%,#090c12 44%,#07090d 78%);color:var(--fg)}
+/* Tipografía: Inter/Unbounded opcionales; system-ui siempre visible sin esperar a la red. */
+:root{--display:'Unbounded',Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html{scroll-behavior:smooth}
+nav{background:rgba(10,13,19,.94);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(220,230,245,.16);box-shadow:0 12px 34px rgba(0,0,0,.36)}
+.hero{background:radial-gradient(ellipse at 72% 42%,rgba(145,162,188,.11),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.012),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:8% 0 12% 35%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(166,183,210,.10),transparent 68%);animation:none}
+#voxel,.grain,.glow{display:none!important}
+h1 .g{background:linear-gradient(100deg,#fff 0%,#d4dce7 48%,#8997aa 100%);background-size:100% 100%;animation:none!important}
+.pill b{animation:pulse 3s ease-in-out infinite}
+.term{background:linear-gradient(145deg,#111722,#090c12);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 22px 54px rgba(0,0,0,.4);transform:none!important}
+.term:hover{transform:translateY(-3px)!important}
+.marq{background:linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg));border-color:var(--line)}
+.marq div{animation:mq 58s linear infinite!important}
+.marq span{color:#8793a5}
+.marq span::after{color:#d5dce6;text-shadow:none}
+section{padding:clamp(76px,9vw,112px) 0}
+#plugins .eyebrow,#sobre-mi .eyebrow,#contacto .eyebrow{color:#cbd4e0;text-shadow:none}
+.filters .chip{--chip-h:215!important;color:#c6d0dd;border-color:rgba(205,216,232,.17);background:rgba(205,216,232,.035)}
+.filters .chip:hover,.filters .chip.on{color:#fff;border-color:rgba(225,234,246,.42);background:rgba(205,216,232,.11);box-shadow:none}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:linear-gradient(140deg,rgba(220,230,245,.25),hsla(var(--h),24%,38%,.22) 48%,rgba(220,230,245,.12));box-shadow:0 8px 28px rgba(0,0,0,.16)}
+.card .in{background:linear-gradient(155deg,#111722 0%,#0b0f16 72%,#0d1119 100%)}
+.card .in::before,.card .in::after{display:none!important}
+.card .cover{background:linear-gradient(135deg,hsla(var(--h),34%,25%,.72),rgba(8,11,16,.98))!important;border-color:hsla(var(--h),32%,68%,.25);box-shadow:inset 0 1px rgba(255,255,255,.045)}
+.card .cover .cover-name{filter:none;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.card:hover{transform:translateY(-4px)!important;box-shadow:0 16px 36px rgba(0,0,0,.28),0 0 0 1px hsla(var(--h),32%,75%,.16)}
+.card:hover .cover .cover-name{transform:translate(-50%,-50%) scale(1.04)!important;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.card .tags span{color:#c0cad8;background:rgba(210,222,240,.055);border-color:rgba(210,222,240,.08)}
+.bx{background:linear-gradient(145deg,rgba(220,230,245,.055),rgba(255,255,255,.012));}
+.cbox{background:radial-gradient(ellipse at 50% 0%,rgba(160,175,198,.085),transparent 58%),linear-gradient(180deg,#0b0e14,#050608);border-color:rgba(190,205,225,.18)}
+.cbox::before{display:none!important;animation:none!important}
+.cbox::after{background:linear-gradient(180deg,#0b0e14,#050608)}
+.ov{background:rgba(3,5,8,.88);backdrop-filter:none;-webkit-backdrop-filter:none}
+.modal{background:#0c1017;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.rel,.cmd{background:#080b10}
+:focus-visible{outline:2px solid #dce5f1;outline-offset:3px}
+button:disabled,a[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
+@media(max-width:900px){
+  .hero{min-height:auto;padding:142px 0 78px}
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .term{max-width:720px;width:100%;margin:0 auto}
+}
+@media(max-width:700px){
+  nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .term{transform:none!important}
+  .term:hover{transform:none!important}
+  .card:hover{transform:translateY(-2px)!important}
+  .marq div{animation-duration:72s!important}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .head{align-items:flex-start;gap:20px}
+  .filters{gap:7px}
+  .chip{padding:8px 12px}
+  .hero{padding-top:126px}
+  .term pre{font-size:10px;line-height:1.65;padding:14px;height:250px}
+  nav{width:max-content;max-width:calc(100vw - 16px);left:50%;gap:2px;padding:6px 7px}
+  nav a.l{font-size:11px;padding:7px 8px}
+  .logo{font-size:11px;margin-right:2px}
+  .kbtn{font-size:0;gap:0;margin-left:2px;padding:8px}
+  .kbtn kbd{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
-<div class="grain"></div>
-<div class="glow" id="glow"></div>
+
 
 <nav>
   <a href="#top" class="logo" aria-label="Mine Source — Inicio"><img src="https://github.com/Mine-Source.png?size=96" alt="Logo de Mine Source"><span id="navName">DEV</span></a>
@@ -787,7 +859,6 @@ html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="voxel"></canvas>
   <div class="wrap">
     <div>
       <span class="pill rv"><b></b> Plugins para Paper &amp; Spigot</span>
@@ -1260,40 +1331,7 @@ const glow=$('#glow'); if(glow) glow.remove();
   pre.innerHTML=lines.join('\n');
 })();
 
-/* Fondo voxel estático: se dibuja una vez, sin requestAnimationFrame. */
-(function voxel(){
-  const cv=$('#voxel'); if(!cv) return;
-  const ctx=cv.getContext('2d',{alpha:true}); if(!ctx) return;
-  const N=8;
-  function draw(){
-    const dpr=Math.min(devicePixelRatio||1,1);
-    const W=cv.clientWidth,H=cv.clientHeight;
-    if(!W||!H) return;
-    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,W,H);
-    const tw=W<700?46:64,th=tw/2,ox=W*(W<900?.5:.64),oy=H*.16;
-    for(let i=0;i<N;i++) for(let j=0;j<N;j++){
-      const x=ox+(i-j)*tw/2,y=oy+(i+j)*th/2;
-      const h=25+(Math.sin(i*.42)+Math.cos(j*.5)+Math.sin((i+j)*.28))*8;
-      const hue=(205+i*7+j*4)%360,l=36+h*.2,w=tw/2*.94,q=th/2*.94,top=y-h;
-      ctx.fillStyle='rgba(0,0,0,.18)';
-      ctx.beginPath();ctx.moveTo(x,top-q);ctx.lineTo(x+w,top);ctx.lineTo(x+w,y);ctx.lineTo(x,y+q);ctx.lineTo(x-w,y);ctx.lineTo(x-w,top);ctx.closePath();ctx.fill();
-      ctx.fillStyle=`hsl(${hue} 42% ${l+18}%)`;
-      ctx.beginPath();ctx.moveTo(x,top-q);ctx.lineTo(x+w,top);ctx.lineTo(x,top+q);ctx.lineTo(x-w,top);ctx.fill();
-      ctx.fillStyle=`hsl(${hue} 42% ${l*.65}%)`;
-      ctx.beginPath();ctx.moveTo(x-w,top);ctx.lineTo(x,top+q);ctx.lineTo(x,y+q);ctx.lineTo(x-w,y);ctx.fill();
-      ctx.fillStyle=`hsl(${hue} 42% ${l*.45}%)`;
-      ctx.beginPath();ctx.moveTo(x+w,top);ctx.lineTo(x,top+q);ctx.lineTo(x,y+q);ctx.lineTo(x+w,y);ctx.fill();
-    }
-  }
-  draw();
-  let resizeFrame=0;
-  addEventListener('resize',()=>{
-    if(resizeFrame) cancelAnimationFrame(resizeFrame);
-    resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;draw()});
-  },{passive:true});
-})();
+/* El fondo voxel se sustituyó por gradientes CSS estáticos: menos CPU, memoria y repintados. */
 </script>
 </body>
 </html>
