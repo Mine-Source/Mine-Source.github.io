@@ -614,7 +614,7 @@ html.low-memory{--display:system-ui,sans-serif;--sans:system-ui,sans-serif;--mon
 html.low-memory{scroll-behavior:auto}
 html.low-memory .grain,html.low-memory .glow{display:none!important}
 html.low-memory nav,html.low-memory .term,html.low-memory .cover em,html.low-memory .ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.low-memory .term{transform:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+html.low-memory .term{transform:none!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 html.low-memory .card{transform:none!important;transform-style:flat;transition:opacity .2s}
 html.low-memory .card .in::before{display:none}
 html.low-memory .card:hover .cover .cover-name{transform:translate(-50%,-50%)}
@@ -673,20 +673,20 @@ html{scroll-behavior:smooth}
 #voxel{opacity:.82;animation:voxel-drift 24s ease-in-out infinite alternate;will-change:auto}
 @keyframes voxel-drift{from{transform:translate3d(-5px,3px,0)}to{transform:translate3d(7px,-5px,0)}}
 .hero::after{pointer-events:none}
-h1 .g{background:linear-gradient(105deg,#fff 0%,#aeb8c8 36%,#e8edf5 62%,#818d9e 82%,#fff 100%);background-size:220% 100%;animation:title-sheen 12s ease-in-out infinite alternate}
+h1 .g{background:linear-gradient(105deg,#fff 0%,#aeb8c8 36%,#e8edf5 62%,#818d9e 82%,#fff 100%);background-size:220% 100%;animation:title-sheen 12s ease-in-out infinite alternate!important}
 @keyframes title-sheen{from{background-position:0% 50%}to{background-position:100% 50%}}
 .pill{box-shadow:0 0 0 1px rgba(205,216,232,.025),0 5px 24px rgba(120,140,170,.06)}
-.pill b{animation:pulse 2.8s ease-in-out infinite}
+.pill b{animation:pulse 2.8s ease-in-out infinite!important}
 .type::after{animation:blink 1.15s steps(2) infinite}
 /* Terminal: perspectiva solo al pasar el cursor; sin blur ni repintados constantes. */
 .term{background:linear-gradient(145deg,rgba(17,21,29,.96),rgba(6,8,12,.97));border-color:rgba(190,205,225,.17);
   box-shadow:0 26px 65px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.055);
-  transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
-.term:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-3px);border-color:rgba(210,222,240,.32);box-shadow:0 32px 75px rgba(0,0,0,.55),0 0 28px rgba(150,170,200,.055)}
+  transform:perspective(1200px) rotateY(-5deg) rotateX(2deg)!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.term:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-3px)!important;border-color:rgba(210,222,240,.32);box-shadow:0 32px 75px rgba(0,0,0,.55),0 0 28px rgba(150,170,200,.055)}
 .term .bar{background:rgba(255,255,255,.018)}
 /* Movimiento editorial discreto: un solo marquee transformado, sin JS. */
 .marq{border-color:rgba(190,205,225,.12)}
-.marq div{animation:mq 54s linear infinite}
+.marq div{animation:mq 54s linear infinite!important}
 .marq:hover div{animation-play-state:paused}
 .marq span{color:#657080}
 .marq span::after{color:#c5cfdd;text-shadow:0 0 12px rgba(190,205,225,.24)}
@@ -717,7 +717,7 @@ h1 .g{background:linear-gradient(105deg,#fff 0%,#aeb8c8 36%,#e8edf5 62%,#818d9e 
 .chip.on{box-shadow:inset 0 0 0 1px rgba(220,230,245,.045),0 4px 16px rgba(0,0,0,.18)}
 /* El marco de contacto gira solo cuando está cerca de pantalla y a baja frecuencia. */
 .cbox{border-color:rgba(190,205,225,.18);background:radial-gradient(ellipse at 50% 0%,rgba(160,175,198,.085),transparent 58%),linear-gradient(180deg,#080a0e,#020304)}
-.cbox::before{inset:-48%;opacity:.55;animation:rot 34s linear infinite}
+.cbox::before{display:block!important;inset:-48%;opacity:.55;animation:rot 34s linear infinite!important}
 .cbox::after{background:linear-gradient(180deg,rgba(10,12,17,.96),rgba(2,3,4,.98))}
 .plugin-banner{transition:border-color .25s,box-shadow .25s}
 .plugin-banner:hover{border-color:rgba(220,230,245,.36);box-shadow:inset 0 1px rgba(255,255,255,.05),0 18px 48px rgba(0,0,0,.22)}
@@ -731,18 +731,18 @@ html.low-memory .term:hover{transform:translateY(-2px)}
 html.low-memory .card:hover{transform:translateY(-2px)!important;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 html.low-memory .card .in::after{display:none}
 html.low-memory .card:hover .cover .cover-name{transform:translate(-50%,-50%) scale(1.035)!important}
-html.low-memory .cbox::before{animation:none;opacity:.35}
+html.low-memory .cbox::before{display:none!important;animation:none!important;opacity:.35}
 html.low-memory .marq div{animation-duration:70s}
 html.low-memory .bx:hover{transform:none}
 html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
 @media(max-width:700px){
   .hero::before{inset:10% -25% 22% 12%;opacity:.65}
   #voxel{opacity:.45;animation:none}
-  .term{transform:none}
-  .term:hover{transform:translateY(-2px)}
+  .term{transform:none!important}
+  .term:hover{transform:translateY(-2px)!important}
   .card:hover{transform:translateY(-2px)!important}
   .card .in::after{display:none}
-  .cbox::before{animation:none;opacity:.28}
+  .cbox::before{display:none!important;animation:none!important;opacity:.28}
   #sobre-mi,#contacto{content-visibility:visible}
 }
 @media(hover:none){
