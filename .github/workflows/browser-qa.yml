@@ -15,7 +15,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,41 +36,87 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
-      - name: Test desktop and mobile interactions
+      - name: Test desktop, tablet, mobile and interactions
         run: |
           node <<'NODE'
           const { chromium } = require('playwright');
           (async () => {
             const browser = await chromium.launch({ headless: true });
             const failures = [];
-            for (const viewport of [{width:1440,height:900,name:'desktop'},{width:768,height:900,name:'tablet'},{width:390,height:844,name:'mobile'}]) {
-              const page = await browser.newPage({ viewport: {width:viewport.width,height:viewport.height}, deviceScaleFactor:1 });
-              page.on('pageerror', e => failures.push(viewport.name+' pageerror: '+e.message));
-              page.on('console', m => { if (m.type()==='error') failures.push(viewport.name+' console: '+m.text()); });
+            const viewports = [
+              {width:1440,height:900,name:'desktop'},
+              {width:1024,height:900,name:'laptop'},
+              {width:768,height:900,name:'tablet'},
+              {width:390,height:844,name:'mobile'},
+              {width:320,height:720,name:'small-mobile'}
+            ];
+            for (const viewport of viewports) {
+              const page = await browser.newPage({
+                viewport: {width:viewport.width,height:viewport.height},
+                deviceScaleFactor: 1
+              });
+              page.on('pageerror', e => failures.push(viewport.name+' JS: '+e.message));
+              page.on('console', m => {
+                if (m.type()==='error' && !/fonts\\.(googleapis|gstatic)\\.com/.test(m.text()))
+                  failures.push(viewport.name+' console: '+m.text());
+              });
+              page.on('requestfailed', req => {
+                if (req.url().startsWith('http://127.0.0.1:4173/'))
+                  failures.push(viewport.name+' request failed: '+req.url());
+              });
               await page.goto('http://127.0.0.1:4173/', {waitUntil:'networkidle'});
               await page.waitForSelector('#grid .card');
               const cards = await page.locator('#grid .card').count();
               if (cards !== 10) failures.push(viewport.name+' expected 10 cards, got '+cards);
-              const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-              if (overflow) failures.push(viewport.name+' horizontal overflow');
+              const layout = await page.evaluate(() => ({
+                overflow: document.documentElement.scrollWidth > innerWidth + 1,
+                nav: document.querySelector('nav').getBoundingClientRect(),
+                hero: document.querySelector('.hero').getBoundingClientRect(),
+                font: getComputedStyle(document.body).fontFamily
+              }));
+              if (layout.overflow) failures.push(viewport.name+' horizontal overflow');
+              if (layout.nav.left < -1 || layout.nav.right > viewport.width + 1)
+                failures.push(viewport.name+' navigation outside viewport');
+              if (!layout.font) failures.push(viewport.name+' missing body font');
               await page.locator('#filters .chip').filter({hasText:'Chat'}).click();
-              const visibleAfterFilter = await page.locator('#grid .card:visible').count();
-              if (visibleAfterFilter !== 1) failures.push(viewport.name+' filter Chat expected 1 visible card, got '+visibleAfterFilter);
+              const visible = await page.locator('#grid .card:visible').count();
+              if (visible !== 1) failures.push(viewport.name+' Chat filter expected 1 card, got '+visible);
               await page.locator('#filters .chip').filter({hasText:'Todos'}).click();
               await page.locator('#grid .card').first().click();
               await page.waitForSelector('#ov.open');
-              await page.locator('#mx').click();
+              if (!(await page.locator('#modal').getAttribute('aria-modal') === 'true'))
+                failures.push(viewport.name+' modal missing aria-modal');
+              await page.keyboard.press('Escape');
               await page.waitForFunction(() => !document.querySelector('#ov').classList.contains('open'));
               await page.keyboard.press('Control+k');
               await page.waitForSelector('#palOv.open');
               await page.locator('#palIn').fill('SourceEconomy');
-              const resultCount = await page.locator('#palList li[data-i]').count();
-              if (resultCount !== 1) failures.push(viewport.name+' command palette expected 1 result, got '+resultCount);
+              const results = await page.locator('#palList li[data-i]').count();
+              if (results !== 1) failures.push(viewport.name+' palette expected 1 result, got '+results);
+              await page.locator('#palIn').fill('no-such-plugin-xyz');
+              if (await page.locator('#palList li[data-i]').count() !== 0)
+                failures.push(viewport.name+' palette empty-state is incorrect');
               await page.keyboard.press('Escape');
               await page.close();
             }
+            const low = await browser.newPage({viewport:{width:390,height:844}});
+            await low.addInitScript(() => {
+              Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:1});
+              Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:2});
+            });
+            await low.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+            if (!(await low.locator('html').evaluate(el=>el.classList.contains('low-memory'))))
+              failures.push('low-memory profile not activated');
+            await low.close();
+
+            const reduced = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+            await reduced.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+            const revealOpacity = await reduced.locator('.rv').first().evaluate(el=>getComputedStyle(el).opacity);
+            if (revealOpacity !== '1') failures.push('reduced-motion content remains hidden');
+            await reduced.close();
+
             await browser.close();
-            if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
-            console.log('PASS: desktop, tablet and mobile layout; cards; filters; modal; command palette; no JS errors or horizontal overflow.');
+            if (failures.length) { console.error(failures.join('\\n')); process.exit(1); }
+            console.log('PASS: five responsive widths, navigation bounds, cards, filters, modal, palette, low-memory profile, reduced motion and runtime checks.');
           })().catch(e => { console.error(e); process.exit(1); });
           NODE
