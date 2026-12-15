@@ -641,6 +641,21 @@ html.low-memory .rv{transition:opacity .18s}
   .card:hover .cover .cover-name{transform:translate(-50%,-50%)}
   .card:hover .cover .cover-name.long{transform:translate(-50%,-50%)}
 }
+ 
+/* Rendimiento global: elimina trabajo continuo y filtros costosos en cualquier equipo. */
+html{scroll-behavior:auto}
+.grain,.glow{display:none!important}
+nav,.term,.cover em,.ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.term{transform:none!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card{transform:none!important;transform-style:flat!important;transition:opacity .18s!important}
+.card .in::before{display:none!important}
+.card:hover .cover b{transform:none!important}
+.card:hover .cover .cover-name,.card:hover .cover .cover-name.long{transform:translate(-50%,-50%)!important}
+.card:hover .cover{filter:none!important}
+.pill b,.type::after,h1 .g,.marq div,.cbox::before{animation:none!important}
+.cbox::before{display:none!important}
+.cbox::after{background:linear-gradient(180deg,#080a10,#010102)!important}
+.btn,.bx,.chip,.plat,.logo img,.cover .cover-name{transition-duration:.16s!important}
 </style>
 </head>
 <body>
@@ -990,31 +1005,22 @@ function renderCards(){
   $$('.card',grid).forEach(c=>{
     c.addEventListener('click',()=>openPlugin(c.dataset.id));
     c.addEventListener('keydown',e=>{if(e.key==='Enter')openPlugin(c.dataset.id)});
-    c.addEventListener('mousemove',e=>{
-      const r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
-      c.style.setProperty('--x',x+'px'); c.style.setProperty('--y',y+'px');
-      if(!reduce && innerWidth>900){ const rx=((y/r.height)-.5)*-7, ry=((x/r.width)-.5)*7; c.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`; }
-    });
-    c.addEventListener('mouseleave',()=>c.style.transform='');
+    /* Sin seguimiento del cursor ni cálculos de perspectiva por tarjeta. */
   });
   observe();
 }
 renderCards();
 
-/* Versiones: en equipos de memoria limitada se usa solo el índice local.
-   La API individual de GitHub queda bajo demanda al abrir el detalle del plugin. */
-if(lowMemory){
-  relFile().then(f=>{
-    if(!f) return;
-    PLUGINS.forEach(p=>{
-      const rp=repoOf(p); if(!rp) return;
-      const e=Object.entries(f).find(([k])=>k.toLowerCase()===rp.r.toLowerCase());
-      if(e) applyRelease(p,shapeRel(e[1].tag,e[1].date,e[1].body,e[1].url,e[1].assets));
-    });
+/* Carga inicial: una sola petición al índice estático. Nunca dispara
+   diez consultas simultáneas a GitHub; el respaldo API ocurre al abrir un plugin. */
+relFile().then(f=>{
+  if(!f) return;
+  const index=new Map(Object.entries(f).map(([k,v])=>[k.toLowerCase(),v]));
+  PLUGINS.forEach(p=>{
+    const rp=repoOf(p), entry=rp&&index.get(rp.r.toLowerCase());
+    if(entry) applyRelease(p,shapeRel(entry.tag,entry.date,entry.body,entry.url,entry.assets));
   });
-}else{
-  PLUGINS.forEach(p=>loadRelease(p).then(r=>applyRelease(p,r)));
-}
+});
 
 /* filtros */
 const filters = $('#filters');
@@ -1105,23 +1111,17 @@ function countUp(el){
 }
 observe();
 
-/* nav activo */
-const links=$$('nav a.l');
-new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)) }),{rootMargin:'-45% 0px -50% 0px'})
-  .observe($('#plugins')) ;
-['plugins','sobre-mi','contacto'].forEach(id=>new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id)) }),{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id)));
+/* Un solo observador para actualizar la navegación. */
+const links=$('nav a.l');
+const navObserver=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+['plugins','sobre-mi','contacto'].forEach(id=>{
+  const section=document.getElementById(id); if(section) navObserver.observe(section);
+});
 
-/* ── glow del cursor: solo equipos con puntero preciso ── */
-const glow=$('#glow');
-if(!lowMemory && matchMedia('(pointer:fine)').matches && !reduce){
-  let gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy, active=true;
-  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
-  document.addEventListener('visibilitychange',()=>active=!document.hidden);
-  (function g(){
-    if(active){gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;}
-    requestAnimationFrame(g);
-  })();
-}else{glow.style.display='none';}
+/* Se elimina el bucle permanente del glow del cursor. */
+const glow=$('#glow'); if(glow) glow.remove();
 
 /* ── typing ── */
 (function typing(){
@@ -1156,57 +1156,39 @@ if(!lowMemory && matchMedia('(pointer:fine)').matches && !reduce){
   })();
 })();
 
-/* ── campo de vóxeles isométrico optimizado ── */
+/* Fondo voxel estático: se dibuja una vez, sin requestAnimationFrame. */
 (function voxel(){
-  const cv=$('#voxel'), ctx=cv.getContext('2d',{alpha:true,desynchronized:true});
-  if(!ctx) return;
-  const coarse=matchMedia('(pointer:coarse)').matches;
-  const N=lowMemory?6:(coarse?11:17);
-  const frameMs=lowMemory?1000/12:(coarse?1000/24:1000/30);
-  let W=0,H=0,dpr=1,mx=-999,my=-999,vis=true,last=0,raf=0;
-  function size(){
-    dpr=Math.min(devicePixelRatio||1,lowMemory ? 0.75 : (coarse ? 1 : 1.5));
-    W=cv.clientWidth; H=cv.clientHeight;
+  const cv=$('#voxel'); if(!cv) return;
+  const ctx=cv.getContext('2d',{alpha:true}); if(!ctx) return;
+  const N=8;
+  function draw(){
+    const dpr=Math.min(devicePixelRatio||1,1);
+    const W=cv.clientWidth,H=cv.clientHeight;
+    if(!W||!H) return;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  size();
-  let resizeTimer;
-  addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(size,120)},{passive:true});
-  if(!coarse && !lowMemory) addEventListener('pointermove',e=>{
-    const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
-  },{passive:true});
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
-  function draw(t){
     ctx.clearRect(0,0,W,H);
-    const tw=W<700?46:64, th=tw/2, ox=W*(W<900?.5:.64), oy=H*.16;
+    const tw=W<700?46:64,th=tw/2,ox=W*(W<900?.5:.64),oy=H*.16;
     for(let i=0;i<N;i++) for(let j=0;j<N;j++){
-      const sx=ox+(i-j)*tw/2, sy=oy+(i+j)*th/2;
-      const d=Math.hypot(sx-mx,sy-my), bump=coarse?0:Math.max(0,1-d/230);
-      const h=26+(Math.sin(i*.42+t*.0012)+Math.cos(j*.5-t*.001)+Math.sin((i+j)*.28+t*.0009))*11+bump*bump*55;
-      const hue=(205+i*7+j*4)%360;
-      const centerDist=Math.hypot((sx-W*.5)*.9,sy-H*.5);
-      const centerShade=1-Math.min(1,centerDist/(Math.max(W,H)*.68));
-      const l=(34+h*.22)*(1-centerShade*.28), sat=48+bump*18;
-      const w=tw/2*.94,q=th/2*.94,y=sy-h;
-      /* Caras simples: evita cientos de sombras difuminadas por fotograma. */
-      ctx.fillStyle='rgba(0,0,0,.22)';
-      ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx+w,sy);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.lineTo(sx-w,y);ctx.closePath();ctx.fill();
-      ctx.fillStyle=`hsl(${hue} ${sat}% ${l+22}%)`;
-      ctx.beginPath();ctx.moveTo(sx,y-q);ctx.lineTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx-w,y);ctx.fill();
-      ctx.fillStyle=`hsl(${hue} ${sat}% ${l*.66}%)`;
-      ctx.beginPath();ctx.moveTo(sx-w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx-w,sy);ctx.fill();
-      ctx.fillStyle=`hsl(${hue} ${sat}% ${l*.46}%)`;
-      ctx.beginPath();ctx.moveTo(sx+w,y);ctx.lineTo(sx,y+q);ctx.lineTo(sx,sy+q);ctx.lineTo(sx+w,sy);ctx.fill();
+      const x=ox+(i-j)*tw/2,y=oy+(i+j)*th/2;
+      const h=25+(Math.sin(i*.42)+Math.cos(j*.5)+Math.sin((i+j)*.28))*8;
+      const hue=(205+i*7+j*4)%360,l=36+h*.2,w=tw/2*.94,q=th/2*.94,top=y-h;
+      ctx.fillStyle='rgba(0,0,0,.18)';
+      ctx.beginPath();ctx.moveTo(x,top-q);ctx.lineTo(x+w,top);ctx.lineTo(x+w,y);ctx.lineTo(x,y+q);ctx.lineTo(x-w,y);ctx.lineTo(x-w,top);ctx.closePath();ctx.fill();
+      ctx.fillStyle=`hsl(${hue} 42% ${l+18}%)`;
+      ctx.beginPath();ctx.moveTo(x,top-q);ctx.lineTo(x+w,top);ctx.lineTo(x,top+q);ctx.lineTo(x-w,top);ctx.fill();
+      ctx.fillStyle=`hsl(${hue} 42% ${l*.65}%)`;
+      ctx.beginPath();ctx.moveTo(x-w,top);ctx.lineTo(x,top+q);ctx.lineTo(x,y+q);ctx.lineTo(x-w,y);ctx.fill();
+      ctx.fillStyle=`hsl(${hue} 42% ${l*.45}%)`;
+      ctx.beginPath();ctx.moveTo(x+w,top);ctx.lineTo(x,top+q);ctx.lineTo(x,y+q);ctx.lineTo(x+w,y);ctx.fill();
     }
   }
-  if(reduce){draw(0);return}
-  function loop(t){
-    if(document.hidden){raf=requestAnimationFrame(loop);return}
-    if(vis && t-last>=frameMs){last=t;draw(t)}
-    raf=requestAnimationFrame(loop);
-  }
-  raf=requestAnimationFrame(loop);
+  draw();
+  let resizeFrame=0;
+  addEventListener('resize',()=>{
+    if(resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;draw()});
+  },{passive:true});
 })();
 </script>
 </body>
