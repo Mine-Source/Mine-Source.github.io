@@ -11,7 +11,7 @@
 /* Detecta equipos con memoria limitada antes de cargar recursos visuales. */
 (function(){
   const dm=navigator.deviceMemory||0, cores=navigator.hardwareConcurrency||0;
-  const low=dm>0&&dm<=2 || cores>0&&cores<=2 || !!(navigator.connection&&navigator.connection.saveData);
+  const low=dm>0&&dm<=4 || cores>0&&cores<=4 || !!(navigator.connection&&navigator.connection.saveData);
   document.documentElement.classList.toggle('low-memory',low);
   if(!low){
     const a=document.createElement('link');a.rel='preconnect';a.href='https://fonts.googleapis.com';document.head.appendChild(a);
@@ -656,6 +656,103 @@ nav,.term,.cover em,.ov{backdrop-filter:none!important;-webkit-backdrop-filter:n
 .cbox::before{display:none!important}
 .cbox::after{background:linear-gradient(180deg,#080a10,#010102)!important}
 .btn,.bx,.chip,.plat,.logo img,.cover .cover-name{transition-duration:.16s!important}
+
+
+/* MINE SOURCE / PERFORMANCE REWORK
+   Preserva el lenguaje visual con efectos cortos y compositados.
+   Evita filtros animados, capas permanentes y trabajo de canvas por frame. */
+:root{--motion-fast:180ms;--motion-med:360ms}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* Fondo hero: luz y profundidad con gradientes estáticos, sin partículas ni RAF. */
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:0;pointer-events:none;inset:8% 2% 12% 34%;border-radius:50%;
+  background:radial-gradient(ellipse at 55% 45%,rgba(190,202,220,.105),rgba(104,121,148,.055) 34%,transparent 70%);
+  animation:hero-breathe 11s ease-in-out infinite alternate}
+@keyframes hero-breathe{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1.035)}}
+#voxel{opacity:.82;animation:voxel-drift 24s ease-in-out infinite alternate;will-change:auto}
+@keyframes voxel-drift{from{transform:translate3d(-5px,3px,0)}to{transform:translate3d(7px,-5px,0)}}
+.hero::after{pointer-events:none}
+h1 .g{background:linear-gradient(105deg,#fff 0%,#aeb8c8 36%,#e8edf5 62%,#818d9e 82%,#fff 100%);background-size:220% 100%;animation:title-sheen 12s ease-in-out infinite alternate}
+@keyframes title-sheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+.pill{box-shadow:0 0 0 1px rgba(205,216,232,.025),0 5px 24px rgba(120,140,170,.06)}
+.pill b{animation:pulse 2.8s ease-in-out infinite}
+.type::after{animation:blink 1.15s steps(2) infinite}
+/* Terminal: perspectiva solo al pasar el cursor; sin blur ni repintados constantes. */
+.term{background:linear-gradient(145deg,rgba(17,21,29,.96),rgba(6,8,12,.97));border-color:rgba(190,205,225,.17);
+  box-shadow:0 26px 65px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.055);
+  transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.term:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-3px);border-color:rgba(210,222,240,.32);box-shadow:0 32px 75px rgba(0,0,0,.55),0 0 28px rgba(150,170,200,.055)}
+.term .bar{background:rgba(255,255,255,.018)}
+/* Movimiento editorial discreto: un solo marquee transformado, sin JS. */
+.marq{border-color:rgba(190,205,225,.12)}
+.marq div{animation:mq 54s linear infinite}
+.marq:hover div{animation-play-state:paused}
+.marq span{color:#657080}
+.marq span::after{color:#c5cfdd;text-shadow:0 0 12px rgba(190,205,225,.24)}
+/* Tarjetas: contorno vivo, elevación y reflejo solo durante interacción. */
+.card{background:linear-gradient(135deg,rgba(220,230,245,.24),rgba(115,130,155,.055) 48%,rgba(220,230,245,.16));
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),background .28s,box-shadow .28s,opacity .25s!important}
+.card .in{background:linear-gradient(155deg,#11151d 0%,#090b10 64%,#0c0f15 100%)}
+.card .in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 18%,rgba(220,230,245,.055) 46%,transparent 70%);
+  transform:translateX(-35%);transition:opacity .3s,transform .55s}
+.card:hover{transform:translateY(-5px)!important;background:linear-gradient(135deg,rgba(225,235,248,.52),hsla(var(--h),42%,54%,.32),rgba(225,235,248,.22));
+  box-shadow:0 18px 44px rgba(0,0,0,.34),0 0 26px hsla(var(--h),35%,65%,.075)}
+.card:hover .in::after{opacity:1;transform:translateX(25%)}
+.card .cover{border-color:hsla(var(--h),36%,68%,.32);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.card .cover .cover-name{transition:transform .28s ease,text-shadow .28s ease,color .28s ease}
+.card:hover .cover .cover-name{transform:translate(-50%,-50%) scale(1.075)!important;text-shadow:0 0 9px rgba(255,255,255,.8),0 0 24px hsla(var(--h),45%,78%,.45)}
+.card:hover .go{gap:10px;color:#e7edf6}
+.card .tags span{border:1px solid rgba(190,205,225,.065);background:rgba(190,205,225,.045)}
+/* Bento, botones y filtros recuperan profundidad sin sombras gigantes ni blur. */
+.bx{background:linear-gradient(145deg,rgba(220,230,245,.055),rgba(255,255,255,.012));transition:transform .25s,border-color .25s,background .25s}
+.bx:hover{transform:translateY(-3px);border-color:rgba(210,222,240,.25);background:linear-gradient(145deg,rgba(220,230,245,.075),rgba(255,255,255,.018))}
+.btn{transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.btn.p{box-shadow:0 7px 24px rgba(185,198,218,.15),inset 0 1px rgba(255,255,255,.55)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 11px 28px rgba(185,198,218,.23),inset 0 1px rgba(255,255,255,.7)}
+.btn.s:hover{transform:translateY(-2px);background:rgba(210,220,235,.075)}
+.chip{transition:background .2s,border-color .2s,color .2s,transform .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{box-shadow:inset 0 0 0 1px rgba(220,230,245,.045),0 4px 16px rgba(0,0,0,.18)}
+/* El marco de contacto gira solo cuando está cerca de pantalla y a baja frecuencia. */
+.cbox{border-color:rgba(190,205,225,.18);background:radial-gradient(ellipse at 50% 0%,rgba(160,175,198,.085),transparent 58%),linear-gradient(180deg,#080a0e,#020304)}
+.cbox::before{inset:-48%;opacity:.55;animation:rot 34s linear infinite}
+.cbox::after{background:linear-gradient(180deg,rgba(10,12,17,.96),rgba(2,3,4,.98))}
+.plugin-banner{transition:border-color .25s,box-shadow .25s}
+.plugin-banner:hover{border-color:rgba(220,230,245,.36);box-shadow:inset 0 1px rgba(255,255,255,.05),0 18px 48px rgba(0,0,0,.22)}
+/* Presupuesto ligero: limita fuentes, filtros, capas y renderizado fuera de pantalla. */
+#sobre-mi,#contacto{content-visibility:auto;contain-intrinsic-size:auto 850px}
+html.low-memory{--display:system-ui,sans-serif;--sans:system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html.low-memory .hero::before{animation:none;opacity:.7}
+html.low-memory #voxel{animation:none;opacity:.62}
+html.low-memory .term{transform:none;box-shadow:0 12px 28px rgba(0,0,0,.32)}
+html.low-memory .term:hover{transform:translateY(-2px)}
+html.low-memory .card:hover{transform:translateY(-2px)!important;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+html.low-memory .card .in::after{display:none}
+html.low-memory .card:hover .cover .cover-name{transform:translate(-50%,-50%) scale(1.035)!important}
+html.low-memory .cbox::before{animation:none;opacity:.35}
+html.low-memory .marq div{animation-duration:70s}
+html.low-memory .bx:hover{transform:none}
+html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
+@media(max-width:700px){
+  .hero::before{inset:10% -25% 22% 12%;opacity:.65}
+  #voxel{opacity:.45;animation:none}
+  .term{transform:none}
+  .term:hover{transform:translateY(-2px)}
+  .card:hover{transform:translateY(-2px)!important}
+  .card .in::after{display:none}
+  .cbox::before{animation:none;opacity:.28}
+  #sobre-mi,#contacto{content-visibility:visible}
+}
+@media(hover:none){
+  .card:hover{transform:none!important;box-shadow:none}
+  .card:hover .in::after{opacity:0}
+  .term:hover{transform:none}
+  .bx:hover{transform:none}
+  .marq div{animation-duration:75s}
+}
+
 </style>
 </head>
 <body>
@@ -859,7 +956,7 @@ const PLUGINS = [
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const lowMemory = document.documentElement.classList.contains('low-memory');
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches && matchMedia('(pointer: coarse)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let io; // observador de scroll: declarado aquí porque renderCards() lo usa antes de definirse más abajo
 const statusColor = s => s==="Disponible" ? "#65e6a1" : s==="En desarrollo" ? "#f2c66d" : "#8ab8ff";
 const GH = `https://github.com/${SITE.github}`;
