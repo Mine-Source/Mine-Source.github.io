@@ -1125,7 +1125,7 @@ if(!lowMemory && matchMedia('(pointer:fine)').matches && !reduce){
 
 /* ── typing ── */
 (function typing(){
-  const el=$('#type'); if(reduce){el.textContent=SITE.phrases[0];return}
+  const el=$('#type'); if(reduce||lowMemory){el.textContent=SITE.phrases[0];return}
   let pi=0,ci=0,del=false;
   (function tick(){
     const ph=SITE.phrases[pi]; el.textContent=ph.slice(0,ci);
@@ -1147,7 +1147,7 @@ if(!lowMemory && matchMedia('(pointer:fine)').matches && !reduce){
     lines.push(`<span class="t">${t}</span> ${tag} <span class="${p.status==='Disponible'?'ok':'w'}">${p.status==='Disponible'?'Listo ✔':'Modo desarrollo ⚠'}</span>`);
   });
   lines.push(`<span class="t">[00:00:09]</span> <span class="i">[Server/INFO]</span>: <span class="ok">Done (0.42s)!</span> Para ayuda, escribe "help"`);
-  if(reduce){pre.innerHTML=lines.join('\n');return}
+  if(reduce||lowMemory){pre.innerHTML=lines.join('\n');return}
   let n=0;
   (function add(){
     pre.innerHTML=lines.slice(0,n+1).join('\n')+'<span class="ok"> ▍</span>';
@@ -1165,7 +1165,7 @@ if(!lowMemory && matchMedia('(pointer:fine)').matches && !reduce){
   const frameMs=lowMemory?1000/12:(coarse?1000/24:1000/30);
   let W=0,H=0,dpr=1,mx=-999,my=-999,vis=true,last=0,raf=0;
   function size(){
-    dpr=Math.min(devicePixelRatio||1,lowMemory?.75:(coarse?1:1.5));
+    dpr=Math.min(devicePixelRatio||1,lowMemory ? 0.75 : (coarse ? 1 : 1.5));
     W=cv.clientWidth; H=cv.clientHeight;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
