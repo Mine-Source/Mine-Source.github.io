@@ -11,7 +11,7 @@
 /* Detecta equipos con memoria limitada antes de cargar recursos visuales. */
 (function(){
   const dm=navigator.deviceMemory||0, cores=navigator.hardwareConcurrency||0;
-  const low=dm>0&&dm<=4 || cores>0&&cores<=4 || !!(navigator.connection&&navigator.connection.saveData);
+  const low=(dm>0&&dm<=2) || (cores>0&&cores<=2) || !!(navigator.connection&&navigator.connection.saveData);
   document.documentElement.classList.toggle('low-memory',low);
   if(!low){
     const a=document.createElement('link');a.rel='preconnect';a.href='https://fonts.googleapis.com';document.head.appendChild(a);
@@ -614,18 +614,18 @@ html.low-memory{--display:system-ui,sans-serif;--sans:system-ui,sans-serif;--mon
 html.low-memory{scroll-behavior:auto}
 html.low-memory .grain,html.low-memory .glow{display:none!important}
 html.low-memory nav,html.low-memory .term,html.low-memory .cover em,html.low-memory .ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.low-memory .term{transform:none!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-html.low-memory .card{transform:none!important;transform-style:flat;transition:opacity .2s}
+html.low-memory .term{transform:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+html.low-memory .card{transform:none;transform-style:flat;transition:transform .2s,opacity .2s,box-shadow .2s}
 html.low-memory .card .in::before{display:none}
 html.low-memory .card:hover .cover .cover-name{transform:translate(-50%,-50%)}
 html.low-memory .card:hover .cover .cover-name.long{transform:translate(-50%,-50%)}
 html.low-memory .card:hover .cover b{transform:none}
 html.low-memory .cover b,html.low-memory .cover .cover-name{filter:none;text-shadow:0 1px 5px #000}
-html.low-memory .cover{background:#0a0c11!important}
+html.low-memory #plugins .cover{background:linear-gradient(135deg,hsla(var(--h),38%,20%,.72),rgba(7,9,14,.97)),repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.04) 17px 18px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.04) 17px 18px)!important}
 html.low-memory .cover::before{opacity:.7}
 html.low-memory .cbox::before{animation:none;display:none}
 html.low-memory .cbox::after{background:linear-gradient(180deg,#080a10,#010102)}
-html.low-memory .btn,html.low-memory .bx,html.low-memory .chip,html.low-memory .plat{transition:none}
+html.low-memory .btn,html.low-memory .bx,html.low-memory .chip,html.low-memory .plat{transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
 html.low-memory .btn.p,html.low-memory .chip.on{box-shadow:none}
 html.low-memory .plugin-banner{box-shadow:none}
 html.low-memory .plugin-banner::before{display:none}
@@ -642,21 +642,7 @@ html.low-memory .rv{transition:opacity .18s}
   .card:hover .cover .cover-name.long{transform:translate(-50%,-50%)}
 }
  
-/* Rendimiento global: elimina trabajo continuo y filtros costosos en cualquier equipo. */
-html{scroll-behavior:auto}
-.grain,.glow{display:none!important}
-nav,.term,.cover em,.ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.term{transform:none!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card{transform:none!important;transform-style:flat!important;transition:opacity .18s!important}
-.card .in::before{display:none!important}
-.card:hover .cover b{transform:none!important}
-.card:hover .cover .cover-name,.card:hover .cover .cover-name.long{transform:translate(-50%,-50%)!important}
-.card:hover .cover{filter:none!important}
-.pill b,.type::after,h1 .g,.marq div,.cbox::before{animation:none!important}
-.cbox::before{display:none!important}
-.cbox::after{background:linear-gradient(180deg,#080a10,#010102)!important}
-.btn,.bx,.chip,.plat,.logo img,.cover .cover-name{transition-duration:.16s!important}
-
+/* El perfil de bajo consumo se aplica solo a hardware realmente limitado. */
 
 /* MINE SOURCE / PERFORMANCE REWORK
    Preserva el lenguaje visual con efectos cortos y compositados.
