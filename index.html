@@ -739,6 +739,39 @@ html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
   .marq div{animation-duration:75s}
 }
 
+/* Ajustes reales para móvil estrecho y modales: evita desbordes y texto comprimido. */
+@media(max-width:560px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .card .in{padding:18px}
+  .cover{height:116px}
+  .mh{padding:30px 22px 22px}
+  .mb{padding:22px;gap:22px}
+  .feat{grid-template-columns:1fr}
+  .meta{gap:6px}
+  .meta span{font-size:11px;padding:6px 9px}
+  .ov{padding:10px}
+  .modal{max-height:calc(100svh - 20px);border-radius:20px}
+  .cbox{padding:38px 18px}
+  .bento{gap:12px}
+  .bx{padding:22px}
+  .b1{gap:16px}
+  .avatar{width:88px;height:88px;border-radius:20px}
+  .stats .num{font-size:34px}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 28px)}
+  nav{max-width:calc(100vw - 20px);gap:2px;padding:6px 8px}
+  .logo{gap:7px;margin-right:4px;font-size:11px}
+  .logo img{width:26px;height:26px}
+  .kbtn{margin-left:2px;padding:7px 9px}
+  .btn{padding:12px 16px}
+  .card .in{padding:16px}
+  .plugin-banner{gap:12px}
+  .plugin-banner-mark{width:54px}
+  .mh{padding:26px 18px 18px}
+  .mb{padding:18px}
+}
+
 </style>
 </head>
 <body>
@@ -1073,7 +1106,7 @@ async function fillRelease(p){
 const grid = $('#grid');
 function renderCards(){
   grid.innerHTML = `<div class="plugin-banner rv" aria-label="Banner Mine Source"><div class="plugin-banner-copy"><span class="plugin-banner-kicker">MINE SOURCE / ECOSISTEMA DE PLUGINS</span><h3>Una mejor experiencia para tu servidor.</h3><p>Herramientas para Paper, diseñadas con rendimiento, estabilidad y cuidado por los detalles.</p></div><div class="plugin-banner-mark" aria-hidden="true">MS</div></div>` + PLUGINS.map(p=>`
-  <article class="card rv" data-cat="${p.cat}" data-id="${p.id}" style="--h:${p.hue}" tabindex="0">
+  <article class="card rv" data-cat="${p.cat}" data-id="${p.id}" style="--h:${p.hue}" tabindex="0" role="button" aria-label="Ver detalles de ${p.name}">
     <div class="in">
       <div class="cover" style="--s:${statusColor(p.status)}"><em>${p.status}</em><strong class="cover-name ${p.name.length>16?'long':''}">${p.name}</strong></div>
       <div><h3>${p.name}</h3></div>
@@ -1087,7 +1120,7 @@ function renderCards(){
   `<div class="empty" id="empty" style="display:none">No hay plugins en esta categoría todavía.</div>`;
   $$('.card',grid).forEach(c=>{
     c.addEventListener('click',()=>openPlugin(c.dataset.id));
-    c.addEventListener('keydown',e=>{if(e.key==='Enter')openPlugin(c.dataset.id)});
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlugin(c.dataset.id)}});
     /* Sin seguimiento del cursor ni cálculos de perspectiva por tarjeta. */
   });
   observe();
@@ -1162,15 +1195,15 @@ function drawPal(){
   palList.innerHTML=shown.length?shown.map((a,i)=>`<li class="${i===sel?'sel':''}" data-i="${i}"><span>${a.t}</span><small>${a.k}</small></li>`).join(''):'<li style="cursor:default">Sin resultados</li>';
 }
 function openPal(){closeAll();palOv.classList.add('open');palIn.value='';sel=0;drawPal();setTimeout(()=>palIn.focus(),30)}
-function run(i){const a=shown[i]; if(!a)return; closeAll(); setTimeout(a.f,60)}
+function run(i){const a=shown[i]; if(!a)return; closeAll(); a.f()}
 $('#openPal').onclick=openPal;
 palIn.addEventListener('input',()=>{sel=0;drawPal()});
 palList.addEventListener('click',e=>{const li=e.target.closest('li[data-i]'); if(li)run(+li.dataset.i)});
 palOv.addEventListener('click',e=>{if(e.target===palOv)closeAll()});
 palIn.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%shown.length;drawPal()}
-  if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+shown.length)%shown.length;drawPal()}
-  if(e.key==='Enter')run(sel);
+  if(e.key==='ArrowDown'&&shown.length){e.preventDefault();sel=(sel+1)%shown.length;drawPal()}
+  if(e.key==='ArrowUp'&&shown.length){e.preventDefault();sel=(sel-1+shown.length)%shown.length;drawPal()}
+  if(e.key==='Enter'&&shown.length){e.preventDefault();run(sel)}
 });
 function closeAll(){ov.classList.remove('open');palOv.classList.remove('open');document.body.style.overflow=''}
 addEventListener('keydown',e=>{
