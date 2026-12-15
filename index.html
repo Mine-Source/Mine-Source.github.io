@@ -888,6 +888,19 @@ button:disabled,a[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1!important;transform:none!important}
 }
+
+/* Hero badge rainbow accent */
+.hero .pill{
+  color:#f5f7fb;
+  border:1px solid transparent;
+  background:linear-gradient(rgba(12,15,22,.94),rgba(12,15,22,.94)) padding-box,linear-gradient(105deg,#ff5b68,#ffad55,#f6e66b,#70df9a,#62d5ed,#8b8cff,#d47bea,#ff5b68) border-box;
+  background-size:auto,220% 100%;
+  box-shadow:0 0 14px rgba(120,130,255,.12);
+  animation:hero-pill-rainbow 14s linear infinite;
+}
+.hero .pill b{background:linear-gradient(100deg,#ff6675,#ffc36a,#f7ec78,#73e3a0,#6bdcf2,#9294ff,#dc83ef);box-shadow:0 0 9px rgba(125,220,255,.55)}
+@keyframes hero-pill-rainbow{to{background-position:0 0,220% 0}}
+@media(prefers-reduced-motion:reduce){.hero .pill{animation:none;background-position:0 0,50% 0}}
 </style>
 </head>
 <body>
@@ -1374,24 +1387,6 @@ const glow=$('#glow'); if(glow) glow.remove();
   pre.innerHTML=lines.join('\n');
 })();
 
-
-/* Etiqueta del hero: arcoíris suave y animación lenta, aislada del resto de la paleta. */
-.hero .pill{
-  color:#f5f7fb!important;
-  border:1px solid transparent!important;
-  background:
-    linear-gradient(rgba(12,15,22,.94),rgba(12,15,22,.94)) padding-box,
-    linear-gradient(105deg,#ff5b68 0%,#ffad55 16%,#f6e66b 31%,#70df9a 47%,#62d5ed 63%,#8b8cff 79%,#d47bea 91%,#ff5b68 100%) border-box!important;
-  background-size:auto,260% 100%!important;
-  box-shadow:0 0 16px rgba(120,130,255,.10),0 0 26px rgba(255,105,160,.07)!important;
-  animation:hero-pill-rainbow 12s linear infinite!important;
-}
-.hero .pill b{
-  background:linear-gradient(100deg,#ff6675,#ffc36a,#f7ec78,#73e3a0,#6bdcf2,#9294ff,#dc83ef)!important;
-  box-shadow:0 0 9px rgba(125,220,255,.6),0 0 16px rgba(210,125,255,.35)!important;
-}
-@keyframes hero-pill-rainbow{to{background-position:0 0,260% 0}}
-@media(prefers-reduced-motion:reduce){.hero .pill{animation:none!important;background-position:0 0,50% 0!important}}
 
 /* El fondo voxel se sustituyó por gradientes CSS estáticos: menos CPU, memoria y repintados. */
 </script>
