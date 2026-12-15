@@ -27,6 +27,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Start local site
         run: |
+          printf '{}' > releases.json
           python3 -m http.server 4173 --directory . >/tmp/site.log 2>&1 &
           echo $! >/tmp/site.pid
           for i in {1..30}; do
