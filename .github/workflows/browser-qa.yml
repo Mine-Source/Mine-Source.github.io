@@ -15,7 +15,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +23,7 @@ jobs:
           node-version: 22
       - name: Install Playwright
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright lighthouse
           npx playwright install --with-deps chromium
       - name: Start local site
         run: |
@@ -36,6 +36,21 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
+      - name: Lighthouse performance and accessibility audit
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse http://127.0.0.1:4173/ --preset=desktop --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lighthouse-desktop.json --quiet
+          npx lighthouse http://127.0.0.1:4173/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lighthouse-mobile.json --quiet
+          node <<'NODE'
+          const fs = require('fs');
+          for (const name of ['desktop','mobile']) {
+            const report = JSON.parse(fs.readFileSync('/tmp/lighthouse-'+name+'.json','utf8'));
+            const score = key => Math.round((report.categories[key]?.score ?? 0) * 100);
+            const metric = key => report.audits[key]?.displayValue || 'n/a';
+            console.log(name.toUpperCase()+' Lighthouse: performance='+score('performance')+', accessibility='+score('accessibility')+', best-practices='+score('best-practices')+', SEO='+score('seo'));
+            console.log(name.toUpperCase()+' metrics: LCP='+metric('largest-contentful-paint')+', CLS='+metric('cumulative-layout-shift')+', TBT='+metric('total-blocking-time')+', FCP='+metric('first-contentful-paint'));
+          }
+          NODE
       - name: Test desktop, tablet, mobile and interactions
         run: |
           node <<'NODE'
