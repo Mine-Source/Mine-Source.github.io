@@ -777,6 +777,24 @@ html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
 /* Anula las antiguas texturas de cuadrícula incluso en el perfil de memoria baja. */
 #plugins .card .cover{background:linear-gradient(135deg,hsla(var(--h),34%,25%,.72),rgba(8,11,16,.98))!important}
 html.low-memory #plugins .card .cover{background:linear-gradient(135deg,hsla(var(--h),34%,25%,.72),rgba(8,11,16,.98))!important}
+
+/* Hero fix: prevent the terminal panel from colliding with the headline on tablet/laptop widths. */
+@media(max-width:1100px){
+  .hero{min-height:auto;padding:150px 0 88px}
+  .hero .wrap{display:block;width:min(760px,90vw);margin-inline:auto}
+  .hero .wrap>div:first-child{position:relative;z-index:2;width:100%;min-width:0}
+  .hero h1{max-width:13ch;font-size:clamp(42px,7.2vw,76px);line-height:1.04;overflow-wrap:normal}
+  .hero .sub{max-width:62ch}
+  .hero .term{display:none!important}
+}
+@media(max-width:560px){
+  .hero{padding:126px 0 72px}
+  .hero .wrap{width:min(100% - 36px,560px)}
+  .hero h1{font-size:clamp(38px,10vw,54px);line-height:1.06;letter-spacing:-.045em}
+  .hero .sub{font-size:16px;line-height:1.65}
+  .hero .cta{gap:10px;margin-top:26px}
+  .hero .btn{padding:13px 17px}
+}
 /* Auditoría visual/performance: una sola dirección de arte, menos capas y fallbacks sólidos. */
 :root{
   --bg:#07090d;--bg2:#0d1118;--fg:#f2f5f9;--mut:#a3adbc;--line:rgba(220,230,245,.12);
