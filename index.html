@@ -778,6 +778,27 @@ html.low-memory #sobre-mi,html.low-memory #contacto{content-visibility:visible}
 #plugins .card .cover{background:linear-gradient(135deg,hsla(var(--h),34%,25%,.72),rgba(8,11,16,.98))!important}
 html.low-memory #plugins .card .cover{background:linear-gradient(135deg,hsla(var(--h),34%,25%,.72),rgba(8,11,16,.98))!important}
 
+
+/* Critical fix: multiline inline gradient text was painting opaque rectangular backgrounds
+   in some browsers. Use a solid silver text fill; no background layer can cover the hero. */
+.hero h1 .g{
+  display:inline;
+  background:none!important;
+  background-image:none!important;
+  background-clip:border-box!important;
+  -webkit-background-clip:border-box!important;
+  color:#cbd3df!important;
+  -webkit-text-fill-color:#cbd3df!important;
+  text-shadow:none!important;
+  animation:none!important;
+}
+.hero h1{position:relative;z-index:2;isolation:isolate}
+.hero .pill,.hero .sub,.hero .type,.hero .cta{position:relative;z-index:2}
+@media(max-width:1100px){
+  .hero .wrap{display:block!important}
+  .hero .term{display:none!important;visibility:hidden!important}
+  .hero h1{max-width:14ch}
+}
 /* Hero fix: prevent the terminal panel from colliding with the headline on tablet/laptop widths. */
 @media(max-width:1100px){
   .hero{min-height:auto;padding:150px 0 88px}
