@@ -7,9 +7,19 @@
 <meta name="description" content="Portafolio de plugins premium para Minecraft Paper/Spigot.">
 <meta name="theme-color" content="#06070a">
 <link rel="icon" type="image/png" href="https://github.com/Mine-Source.png?size=96">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<script>
+/* Detecta equipos con memoria limitada antes de cargar recursos visuales. */
+(function(){
+  const dm=navigator.deviceMemory||0, cores=navigator.hardwareConcurrency||0;
+  const low=dm>0&&dm<=2 || cores>0&&cores<=2 || !!(navigator.connection&&navigator.connection.saveData);
+  document.documentElement.classList.toggle('low-memory',low);
+  if(!low){
+    const a=document.createElement('link');a.rel='preconnect';a.href='https://fonts.googleapis.com';document.head.appendChild(a);
+    const b=document.createElement('link');b.rel='preconnect';b.href='https://fonts.gstatic.com';b.crossOrigin='anonymous';document.head.appendChild(b);
+    const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap';document.head.appendChild(f);
+  }
+})();
+</script>
 <style>
 :root{
   --bg:#06070a; --bg2:#0b0d12; --fg:#eef2f7; --mut:#8b93a3; --line:rgba(255,255,255,.08);
@@ -598,6 +608,39 @@ h1 .g{background:linear-gradient(100deg,#d7dbe1 0%,#747d89 48%,#aeb5bf 100%);bac
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* Perfil de memoria baja: prioriza equipos con 1 GB de RAM y navegadores modestos. */
+html.low-memory{--display:system-ui,sans-serif;--sans:system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html.low-memory{scroll-behavior:auto}
+html.low-memory .grain,html.low-memory .glow{display:none!important}
+html.low-memory nav,html.low-memory .term,html.low-memory .cover em,html.low-memory .ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.low-memory .term{transform:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+html.low-memory .card{transform:none!important;transform-style:flat;transition:opacity .2s}
+html.low-memory .card .in::before{display:none}
+html.low-memory .card:hover .cover .cover-name{transform:translate(-50%,-50%)}
+html.low-memory .card:hover .cover .cover-name.long{transform:translate(-50%,-50%)}
+html.low-memory .card:hover .cover b{transform:none}
+html.low-memory .cover b,html.low-memory .cover .cover-name{filter:none;text-shadow:0 1px 5px #000}
+html.low-memory .cover{background:#0a0c11!important}
+html.low-memory .cover::before{opacity:.7}
+html.low-memory .cbox::before{animation:none;display:none}
+html.low-memory .cbox::after{background:linear-gradient(180deg,#080a10,#010102)}
+html.low-memory .btn,html.low-memory .bx,html.low-memory .chip,html.low-memory .plat{transition:none}
+html.low-memory .btn.p,html.low-memory .chip.on{box-shadow:none}
+html.low-memory .plugin-banner{box-shadow:none}
+html.low-memory .plugin-banner::before{display:none}
+html.low-memory .num,html.low-memory h1 .g{ text-shadow:none}
+html.low-memory .marq div{animation-duration:65s}
+html.low-memory .rv{transition:opacity .18s}
+@media(max-width:900px){
+  html.low-memory .hero{min-height:auto}
+  html.low-memory section{padding:72px 0}
+  html.low-memory .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+}
+@media(hover:none){
+  .card:hover .cover .cover-name{transform:translate(-50%,-50%)}
+  .card:hover .cover .cover-name.long{transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
@@ -800,6 +843,7 @@ const PLUGINS = [
 /* ═══════════════════════════════════════════ */
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const lowMemory = document.documentElement.classList.contains('low-memory');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches && matchMedia('(pointer: coarse)').matches;
 let io; // observador de scroll: declarado aquí porque renderCards() lo usa antes de definirse más abajo
 const statusColor = s => s==="Disponible" ? "#65e6a1" : s==="En desarrollo" ? "#f2c66d" : "#8ab8ff";
@@ -957,8 +1001,20 @@ function renderCards(){
 }
 renderCards();
 
-/* versión más reciente de cada plugin, directo desde GitHub */
-PLUGINS.forEach(p=>loadRelease(p).then(r=>applyRelease(p,r)));
+/* Versiones: en equipos de memoria limitada se usa solo el índice local.
+   La API individual de GitHub queda bajo demanda al abrir el detalle del plugin. */
+if(lowMemory){
+  relFile().then(f=>{
+    if(!f) return;
+    PLUGINS.forEach(p=>{
+      const rp=repoOf(p); if(!rp) return;
+      const e=Object.entries(f).find(([k])=>k.toLowerCase()===rp.r.toLowerCase());
+      if(e) applyRelease(p,shapeRel(e[1].tag,e[1].date,e[1].body,e[1].url,e[1].assets));
+    });
+  });
+}else{
+  PLUGINS.forEach(p=>loadRelease(p).then(r=>applyRelease(p,r)));
+}
 
 /* filtros */
 const filters = $('#filters');
@@ -1057,7 +1113,7 @@ new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) links.forEac
 
 /* ── glow del cursor: solo equipos con puntero preciso ── */
 const glow=$('#glow');
-if(matchMedia('(pointer:fine)').matches && !reduce){
+if(!lowMemory && matchMedia('(pointer:fine)').matches && !reduce){
   let gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy, active=true;
   addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
   document.addEventListener('visibilitychange',()=>active=!document.hidden);
@@ -1105,11 +1161,11 @@ if(matchMedia('(pointer:fine)').matches && !reduce){
   const cv=$('#voxel'), ctx=cv.getContext('2d',{alpha:true,desynchronized:true});
   if(!ctx) return;
   const coarse=matchMedia('(pointer:coarse)').matches;
-  const N=coarse?11:17;
-  const frameMs=coarse?1000/24:1000/30;
+  const N=lowMemory?6:(coarse?11:17);
+  const frameMs=lowMemory?1000/12:(coarse?1000/24:1000/30);
   let W=0,H=0,dpr=1,mx=-999,my=-999,vis=true,last=0,raf=0;
   function size(){
-    dpr=Math.min(devicePixelRatio||1,coarse?1:1.5);
+    dpr=Math.min(devicePixelRatio||1,lowMemory?.75:(coarse?1:1.5));
     W=cv.clientWidth; H=cv.clientHeight;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1117,7 +1173,7 @@ if(matchMedia('(pointer:fine)').matches && !reduce){
   size();
   let resizeTimer;
   addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(size,120)},{passive:true});
-  if(!coarse) addEventListener('pointermove',e=>{
+  if(!coarse && !lowMemory) addEventListener('pointermove',e=>{
     const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
   },{passive:true});
   new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
