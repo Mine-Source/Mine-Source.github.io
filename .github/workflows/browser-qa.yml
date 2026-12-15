@@ -49,6 +49,17 @@ jobs:
             const metric = key => report.audits[key]?.displayValue || 'n/a';
             console.log(name.toUpperCase()+' Lighthouse: performance='+score('performance')+', accessibility='+score('accessibility')+', best-practices='+score('best-practices')+', SEO='+score('seo'));
             console.log(name.toUpperCase()+' metrics: LCP='+metric('largest-contentful-paint')+', CLS='+metric('cumulative-layout-shift')+', TBT='+metric('total-blocking-time')+', FCP='+metric('first-contentful-paint'));
+            for (const category of ['performance','accessibility','best-practices','seo']) {
+              const refs = report.categories[category]?.auditRefs || [];
+              for (const ref of refs) {
+                const audit = report.audits[ref.id];
+                if (audit && audit.score !== null && audit.score < 1 && ref.weight > 0)
+                  console.log(name.toUpperCase()+' AUDIT '+category+'/'+ref.id+': '+audit.score+' '+audit.title+' '+(audit.displayValue||''));
+              }
+            }
+            const lcp = report.audits['largest-contentful-paint-element'];
+            if (lcp?.details?.items?.length)
+              console.log(name.toUpperCase()+' LCP ELEMENT '+JSON.stringify(lcp.details.items[0]).slice(0,1800));
           }
           NODE
       - name: Test desktop, tablet, mobile and interactions
