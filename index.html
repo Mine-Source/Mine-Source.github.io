@@ -1299,7 +1299,7 @@ function countUp(el){
 observe();
 
 /* Un solo observador para actualizar la navegación. */
-const links=$('nav a.l');
+const links=$$('nav a.l');
 const navObserver=new IntersectionObserver(es=>es.forEach(en=>{
   if(en.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));
 }),{rootMargin:'-45% 0px -50% 0px'});
